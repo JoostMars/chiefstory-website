@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Wat dit is
 
-**Chief Story** — de website van Joost Marsmans adviespraktijk. Eén statische pagina, gebouwd met Astro. Geen database, geen CMS, geen server.
+**Chief Story** — de website van Joost Marsman, sinds 9 december 2026 een visitekaartje voor interim- en projectwerk (16 tot 32 uur per week). Eén homepage plus `/reviews`, gebouwd met Astro. Geen database, geen CMS, geen server, geen formulier.
 
-De site was tot 8 augustus 2026 zes pagina's en 3.215 woorden groot. Nu is het één pagina van ruim 500 woorden. De oude content staat nog in de geschiedenis: `git show f2fbe62:src/content/pages/methode.md` (en `aanbod.md`, `over.md`, `contact.md`). Dat `methode.md` bevat het AI-hoofdstuk waar Joost aan hechtte; dat is inmiddels verwerkt in de `why`-sectie. De sectie met drie stappen (Positionering, Merkverhaal, Systeem) is op 30 september 2026 geschrapt toen de reviews erbij kwamen: `git show 43e8894:src/content/pages/home.md` voor de copy.
+Eerdere versies staan in de geschiedenis. De versie met aanbod, prijzen (De Route) en web3forms-formulier is commit `a7d7a1c`. Daarvóór: `git show f2fbe62:src/content/pages/methode.md` (de oude zes pagina's).
 
 ## Merk — `brand/` is de bron
 
@@ -40,19 +40,24 @@ Joost start de dev server zelf in de terminal van VS Code. Achtergrondprocessen 
 
 ```
 src/
-  pages/index.astro          # de homepage; markup, CSS, het quote-slider-script
+  pages/index.astro          # de homepage; markup, CSS, script voor het vervagen van de ruis
   pages/404.astro            # "Slecht verhaal." — eigen copy, niet uit home.md
-  pages/reviews.astro        # volledige reviews; leest `reviews` uit home.md
-  components/Nav.astro       # sticky header: logo + "Plan een call" naar #contact
-  components/Contact.astro   # contactblok + formulier + script; op / en /reviews
-  components/Footer.astro    # merknaam, e-mailadres (prop), fotocredit
-  layouts/BaseLayout.astro   # html-huls, kleurvariabelen, fonts, meta
+  pages/reviews.astro        # volledige reviews als accordeon; leest `reviews` uit home.md
+  components/Nav.astro       # zwarte sticky header: logo + Werk + Contact
+  components/Footer.astro    # zwart contactblok (#contact: Mail me, LinkedIn, cv) + footerregel
+  components/Lockup.astro    # logo; prop `negatief` voor op zwart
+  components/Wig.astro       # het teken los
+  layouts/BaseLayout.astro   # html-huls, kleurvariabelen, fonts, meta, .wrap
+  lib/tekst.ts               # inline(): [tekst](url), **vet**, *cursief*; regels(): \n wordt <br>
+  lib/beeld.ts               # zoekt een bestandsnaam uit home.md op in src/assets
   content/pages/home.md      # ALLE copy
   content.config.ts          # schema dat home.md valideert bij elke build
-  assets/joost.jpg           # portretten; hier en NIET in public/,
-  assets/joost2.jpg          # anders slaat Astro's beeldverwerking over
+  assets/joost.jpg, joost2.jpg   # portretten (hero-polaroid, Spotify-polaroid)
+  assets/werk/               # beelden bij de werkblokken
+  assets/logos/              # *-wit.png voor de logorij, *-zwart.png voor /reviews
 public/
-  _redirects                 # /aanbod en /contact als korte deel-adressen
+  _redirects                 # /aanbod → /#werk, /contact → /#contact
+  joost-marsman-cv.pdf       # de cv-download (moet bestaan, anders 404)
   favicon.*
 ```
 
@@ -60,41 +65,30 @@ public/
 
 Alle tekst staat in de **YAML-frontmatter** van `src/content/pages/home.md` — niet in de markdown-body, die is leeg. Bovenaan staat een commentaarblok met bewerkinstructies voor Joost. **Dat blok moet blijven staan.**
 
-De secties, in de volgorde waarin ze op de pagina staan:
-
 | Sleutel | Sectie |
 |---|---|
-| `meta` | Paginatitel en meta-omschrijving (browsertabblad, Google) |
-| `hero` | Kop, lead, twee knoppen (`#contact` en `#aanbod`) |
-| `problem` | Kop "Vóór Chief Story" (met accenten: het gaat om de tijd vóór, niet om "ten behoeve van") met daaronder de roterende quote-slider (5 quotes, in een bewuste boog), gecentreerd en zonder begeleidende tekst. De kop vormt een paar met "Na Chief Story" boven de reviews: zelfde opmaak, samen wijzigen. De twee alinea's probleemstelling zijn op 9 november 2026 geschrapt: `git show 5db94d6:src/content/pages/home.md` |
-| `reviews` | Kop "Na Chief Story" (`heading`; `/reviews` heeft een eigen `page_heading`). Vier opdrachtgevers: `full` op `/reviews`; wie een `highlight` (één zin) heeft, staat ook op de homepage. Dat zijn er drie: het raster heeft drie kolommen |
-| `why` | Over Joost, inclusief het AI-verhaal, foto links |
-| `offer` | De Route: drie stappen (Vinden, Vangen, Vertellen), elk met de kop in een zwart blok over de bovenrand van de kaart, een korte inleiding en een vanaf-prijs. Het blok met kopje en tekst (`block`) is op 10 november 2026 geschrapt toen de copy korter werd |
-| `contact` | Tekst, e-mailadres, web3forms-sleutel, formulier (`Contact.astro`, ook op `/reviews`) |
+| `meta` | Paginatitel en meta-omschrijving |
+| `hero` | Zwart: label, kop "Van ruis naar signaal?", drie regels lead, polaroid (`polaroid_image`, `polaroid_caption` in handschrift) |
+| `ruis` | Vijf klantzinnen die bij scrollen vervagen (`cursief: true` per zin mag), dan het signaal: Pauls citaat, naam, en de rode reviewster naar `/reviews` |
+| `werk` | "Werk waar ik trots op ben": accordeon (`<details name="werk">`, alles standaard dicht). Per item naam, tag, beeld (`werk/…`), ruis, signaal, rollen, optioneel resultaat |
+| `over` | Zwart: "Alles begint met een goed verhaal", twee alinea's, Spotify-polaroid met notitie, LinkedIn |
+| `logos` | "Ik werkte ook voor": witte logo's met de rol in handschrift (`\n` voor een regelafbreking) |
+| `contact` | Zwart contactblok in `Footer.astro`: kop, e-mail, cv-link, credits |
+| `reviews` | Alleen voor `/reviews`: kop, lead, en per opdrachtgever quote, `full`, logo (`logo_groot: true` voor een smal logo) |
 
-**Let op: de volgorde in de markup is `reviews`, `why`, `offer`**, terwijl ze in het bestand als `offer`, `why`, `reviews` staan.
-
-`/reviews` is de enige tweede pagina met eigen verhaal. De copy staat gewoon in `home.md` onder `reviews`, zodat er één bestand met copy blijft. In `full` wordt een `*woord*` tussen sterretjes cursief; meer markdown is er bewust niet. Onderaan staat hetzelfde contactblok als op de homepage (`Contact.astro`). De knop "Plan een call" in `Nav.astro` scrolt daarom op beide pagina's naar `#contact`; alleen op de 404 linkt hij naar `/#contact`.
-
-Het schema in `content.config.ts` controleert elke sleutel. Typ je er één verkeerd, dan zegt de build `offer: Required` met `home.md` als locatie — niet een onbegrijpelijke fout in `index.astro`.
-
-Twee dingen die stil misgaan als je ze niet weet:
-
-- **`\n` in een kop wordt maar één keer omgezet** naar een regelafbreking. Een kop van drie regels werkt dus niet.
-- **`&nbsp;`** in de hero-kop houdt "naar signaal" bij elkaar op smalle schermen. Weghalen betekent een andere afbreking op mobiel.
+Links in de copy: `[tekst](https://…)` opent in een nieuw tabblad. Het schema in `content.config.ts` controleert elke sleutel; een tikfout geeft een fout met `home.md` als locatie.
 
 ## Beeld
 
-Foto's staan in `src/assets/`, niet in `public/`. Daar worden ze door Astro geschaald en naar WebP omgezet: 50 kB op een gewoon scherm in plaats van 6,9 MB. In `home.md` staat alleen de bestandsnaam (`hero.image`, `why.image`); een glob in `index.astro` zoekt het bestand erbij en geeft een duidelijke fout als de naam niet klopt.
-
-Nieuwe foto? In `src/assets/` zetten, dan de naam in `home.md` aanpassen.
+Foto's en logo's staan in `src/assets/`, niet in `public/`, zodat Astro ze schaalt en naar WebP omzet. In `home.md` staat alleen het pad binnen assets (`werk/barentsz.jpg`); `lib/beeld.ts` zoekt het bestand op en noemt de beschikbare bestanden als de naam niet klopt. Afbeeldingen met vaste verhouding hebben `height: auto` nodig, anders winnen de width/height-attributen.
 
 ## Typografie — twee families plus het woordmerk
 
 - **DM Serif Display rechtop**: koppen, primaire knop, prijzen — de stem van Chief Story.
 - **DM Serif Display cursief**: citaten van één zin — de stem van de ander.
 - **DM Sans**: lopende tekst, labels, ghost-knop, volledige reviews.
-- **Inter Tight 600**: alleen het woordmerk in de lockup.
+- **Inter Tight 600**: het woordmerk in de lockup, en (sinds 9 december 2026) de namen van opdrachtgevers in de werklijst; bij hover wisselen die naar DM Serif Display cursief. Verder nergens.
+- **Reenie Beanie**: alleen handschrift (polaroids, rollen onder de logo's, notitie). Zie `brand/README.md`.
 - Fraunces is op 9 november 2026 verwijderd.
 
 ### Eén regel die je moet kennen
@@ -107,24 +101,11 @@ Nieuwe foto? In `src/assets/` zetten, dan de naam in `home.md` aanpassen.
 
 ## Kleur
 
-Bijna wit (`rgb(250, 249, 246)`), antraciet (`#1E1E1C`), grijze haarlijnen. Rood (`#C8401E`) is **alleen accent in rust**: het bovenkopje en het teken. Geen rode lijnen onder koppen (geschrapt op 9 november 2026), en geen rood op het donkere vlak van de over-sectie.
+Bijna wit, antraciet en zwart als achtergrond (hero, over, logo's, contact, header), plus één rood (`#C8401E`): het teken, de wig in de hero, labels en de reviewster. De ster is een bewuste uitzondering; zie `brand/README.md`.
 
-Knoppen worden bij hover **niet rood** maar keren om: de primaire knop (Plan een call) wordt wit met een antraciet outline, de ghost-knop (Bekijk het aanbod) wordt zwart. Rood bij hover leest als waarschuwing op precies de plek waar je iemand wilt geruststellen.
+## Contact
 
-## Formulier
-
-Het contactformulier gaat via **web3forms**, niet via Netlify Forms. Er is geen mailinglijst.
-
-De sleutel staat in `home.md` onder `contact.web3forms_key`, direct naast `contact.email`. Dat is bewust: web3forms koppelt elke sleutel aan één bezorgadres, dus die twee horen samen te veranderen.
-
-Stand per 10 augustus 2026:
-
-| | |
-|---|---|
-| Zichtbaar op de site | `joostmarsman@me.com` |
-| Aanvragen komen aan op | `joost@deblits.nl` |
-
-`joost@chiefstory.nl` wordt voorlopig **niet** geactiveerd; dat adres staat nergens meer op de site.
+Er is geen formulier meer (web3forms is op 9 december 2026 verwijderd). Contact loopt via `mailto:` naar `joostmarsman@me.com`, LinkedIn en de cv-download. `joost@chiefstory.nl` wordt voorlopig **niet** geactiveerd.
 
 ## Deployment — werkt
 

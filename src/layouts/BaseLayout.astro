@@ -5,7 +5,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Chief Story helpt groeiende organisaties hun strategische verhaal scherp te krijgen en werkend te maken in merk, marketing, sales en AI.' } = Astro.props;
+const { title, description = 'Chief Story helpt organisaties hun verhaal scherp te krijgen en uit te dragen in merk, marketing, sales en AI.' } = Astro.props;
 ---
 
 <!doctype html>
@@ -20,7 +20,7 @@ const { title, description = 'Chief Story helpt groeiende organisaties hun strat
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Inter+Tight:wght@600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Inter+Tight:wght@600&family=Reenie+Beanie&display=swap" rel="stylesheet" />
     <title>{title} — Chief Story</title>
     <style is:global>
       *, *::before, *::after {
@@ -87,6 +87,17 @@ const { title, description = 'Chief Story helpt groeiende organisaties hun strat
         display: block;
       }
 
+      /* De breedte van de nieuwe pagina's (december 2026). */
+      .wrap {
+        max-width: 82.5rem;
+        margin: 0 auto;
+        padding: 0 3.5rem;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        html { scroll-behavior: smooth; }
+      }
+
       .container {
         max-width: var(--max-width);
         margin: 0 auto;
@@ -96,6 +107,10 @@ const { title, description = 'Chief Story helpt groeiende organisaties hun strat
       @media (max-width: 640px) {
         :root {
           --gutter: 1.25rem;
+        }
+
+        .wrap {
+          padding: 0 1.25rem;
         }
 
         /* Op een telefoon leest 16px te klein. Alles is in rem, dus één

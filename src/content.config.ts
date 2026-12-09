@@ -15,45 +15,78 @@ const pages = defineCollection({
     }),
 
     hero: z.object({
-      // Het regeltje boven de kop; staat er nu niet, mag terugkomen.
-      eyebrow: z.string().optional(),
-      image: z.string(),
+      label: z.string(),
       h1: z.string(),
-      lead: z.string(),
-      cta_primary: z.string(),
-      cta_secondary: z.string(),
+      lead: z.array(z.string()).nonempty(),
+      polaroid_image: z.string(),
+      polaroid_caption: z.string(),
     }),
 
-    problem: z.object({
-      heading: z.string(),
-      quotes: z.array(z.string()).nonempty(),
+    ruis: z.object({
+      quotes: z
+        .array(z.object({ text: z.string(), cursief: z.boolean().optional() }))
+        .nonempty(),
+      signal: z.string(),
+      signal_name: z.string(),
+      button: z.string(),
     }),
 
-    offer: z.object({
-      heading: z.string(),
-      cards: z
+    werk: z.object({
+      label: z.string(),
+      items: z
         .array(
           z.object({
-            title: z.string(),
-            description: z.string(),
-            price: z.string(),
-            price_note: z.string().optional(),
+            name: z.string(),
+            tag: z.string(),
+            image: z.string(),
+            ruis: z.string(),
+            signaal: z.string(),
+            rol_label: z.string(),
+            rollen: z.string(),
+            resultaat: z.array(z.string()).optional(),
           })
         )
         .nonempty(),
     }),
 
-    why: z.object({
+    over: z.object({
       label: z.string(),
-      image: z.string(),
-      linkedin: z.string().url(),
       heading: z.string(),
       body: z.array(z.string()).nonempty(),
+      polaroid_image: z.string(),
+      note: z.string(),
+      spotify: z.string().url(),
+      linkedin: z.string().url(),
+    }),
+
+    logos: z.object({
+      label: z.string(),
+      items: z
+        .array(
+          z.object({
+            name: z.string(),
+            logo: z.string(),
+            // Optische maat per logo: breed logo een breedte, compact logo een hoogte.
+            width: z.number().optional(),
+            height: z.number().optional(),
+            role: z.string(),
+          })
+        )
+        .nonempty(),
+    }),
+
+    contact: z.object({
+      heading: z.string(),
+      email: z.string().email(),
+      cv: z.string(),
+      cv_label: z.string(),
+      linkedin_label: z.string(),
+      credits: z.array(z.string()),
     }),
 
     reviews: z.object({
-      heading: z.string(),
-      link_label: z.string(),
+      page_title: z.string(),
+      page_label: z.string(),
       page_heading: z.string(),
       page_lead: z.string(),
       page_description: z.string(),
@@ -62,19 +95,13 @@ const pages = defineCollection({
           z.object({
             name: z.string(),
             company: z.string(),
-            // Zonder highlight staat de klant alleen op /reviews.
-            highlight: z.string().optional(),
+            logo: z.string().optional(),
+            logo_groot: z.boolean().optional(),
+            quote: z.string(),
             full: z.array(z.string()).nonempty(),
           })
         )
         .nonempty(),
-    }),
-
-    contact: z.object({
-      heading: z.string(),
-      lead: z.string(),
-      email: z.string().email(),
-      web3forms_key: z.string().min(1),
     }),
   }),
 });

@@ -1,100 +1,124 @@
 ---
 import Lockup from './Lockup.astro';
+// Het zwarte contactblok met de footer eronder. Staat op elke pagina; de copy
+// komt uit home.md (contact) zodat er één plek is voor het mailadres.
 interface Props {
-  email: string;
+  contact: {
+    heading: string;
+    email: string;
+    cv: string;
+    cv_label: string;
+    linkedin_label: string;
+    credits: string[];
+  };
+  linkedin: string;
+  // Op de homepage scheidt een lijn het contact van de logo's erboven.
+  lijn?: boolean;
 }
 
-const { email } = Astro.props;
+const { contact, linkedin, lijn = false } = Astro.props;
 ---
 
-<footer>
-  <div class="container">
-    <div class="top">
-      <div class="brand">
-        <span class="logo"><Lockup negatief /></span>
-        <p>Van ruis naar signaal.</p>
+<section id="contact" class:list={['contact', { lijn }]}>
+  <div class="wrap">
+    <div class="midden">
+      <h2>{contact.heading}</h2>
+      <a class="mail" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <div class="links">
+        <a href={linkedin} target="_blank" rel="noopener">{contact.linkedin_label}</a>
+        <a href={contact.cv} download>{contact.cv_label}</a>
       </div>
-      <nav>
-        <ul>
-          <li><a href={`mailto:${email}`}>{email}</a></li>
-        </ul>
-      </nav>
     </div>
-    <div class="bottom">
-      <span>&copy; {new Date().getFullYear()} Chief Story</span>
-      <span>Fotografie: Tony Docekal</span>
-    </div>
+    <footer>
+      <a href="/" class="logo" aria-label="Chief Story, naar de homepage"><Lockup negatief /></a>
+      <p>{contact.credits.map((c, i) => <>{i > 0 && <br />}{c}</>)}</p>
+    </footer>
   </div>
-</footer>
+</section>
 
 <style>
+  .contact {
+    background: var(--inkt);
+    color: var(--papier);
+    padding: 8rem 0 4.5rem;
+  }
+
+  .contact.lijn {
+    padding-top: 0;
+  }
+
+  .contact.lijn .wrap::before {
+    content: '';
+    display: block;
+    border-top: 1px solid var(--vlak-donker);
+    margin-bottom: 7.5rem;
+  }
+
+  .midden {
+    text-align: center;
+  }
+
+  h2 {
+    font-size: clamp(4rem, 8vw, 6.75rem);
+    line-height: 0.98;
+  }
+
+  .mail {
+    display: inline-block;
+    margin-top: 3rem;
+    font-family: var(--font-merk);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2.25rem;
+    margin-top: 2.5rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  a:hover {
+    opacity: 0.75;
+  }
+
   footer {
-    background: var(--text);
-    color: var(--color-2);
-    border-top: none;
-    margin-top: 0;
-  }
-
-  .container {
-    padding-top: 3rem;
-    padding-bottom: 2rem;
-  }
-
-  .top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 2rem;
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid rgba(255,255,255,0.15);
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 8.75rem;
   }
 
   .logo {
-    font-size: 1.25rem;
-    display: block;
-    margin-bottom: 0.5rem;
+    font-size: 1.75rem;
   }
 
-  .brand p {
-    font-size: 0.9rem;
-    color: rgba(255,255,255,0.6);
-  }
-
-  nav ul {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-  }
-
-  nav a {
-    font-size: 0.9rem;
-    color: rgba(255,255,255,0.6);
-    transition: color 0.15s;
-  }
-
-  nav a:hover {
-    color: #fff;
-  }
-
-  .bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding-top: 1.5rem;
-    font-size: 0.8rem;
-    color: rgba(255,255,255,0.45);
+  footer p {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #b8b6b0;
+    text-align: right;
   }
 
   @media (max-width: 640px) {
-    .top {
-      flex-direction: column;
+    .contact.lijn .wrap::before {
+      margin-bottom: 4.5rem;
     }
 
-    nav ul {
-      justify-content: flex-start;
+    footer {
+      margin-top: 5rem;
+    }
+
+    footer p {
+      text-align: left;
     }
   }
 </style>

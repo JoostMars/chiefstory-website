@@ -10,6 +10,7 @@
 #   Gebruik een apostrof (') in plaats van aanhalingstekens ("):
 #   ✅ goed:  body: "Dat is 't probleem"
 #   ❌ fout:  body: "Dat is "het" probleem"   ← breekt de YAML
+#   Gekrulde aanhalingstekens (“ ”) mogen wel.
 #
 # LIJSTJES (regels met een streepje):
 #   Elke regel begint met twee spaties en een streepje:
@@ -24,6 +25,10 @@
 #   Gebruik \n voor een harde regelafbreking:
 #   ✅ goed:  h1: "Regel één\nRegel twee"
 #
+# LINK OF VET IN LOPENDE TEKST (alleen waar de toelichting dat zegt):
+#   [Adformatie](https://www.adformatie.nl/...)   → een link
+#   **vet**                                       → vet
+#
 # INSPRINGING:
 #   Gebruik altijd spaties, nooit tabs. De inspringing moet kloppen.
 
@@ -31,99 +36,160 @@
 # De omschrijving is de grijze tekst eronder in de zoekresultaten.
 meta:
   title: "Van ruis naar signaal"
-  description: "Chief Story helpt groeiende organisaties hun verhaal scherp te krijgen en werkend te maken in merk, marketing, sales en AI."
+  description: "Chief Story helpt organisaties hun verhaal scherp te krijgen en uit te dragen in merk, marketing, sales en AI."
 
+# Het zwarte blok bovenaan. Elke regel van 'lead' begint op een nieuwe regel.
 hero:
-  image: "/joost.jpg"
-  # &nbsp; is een spatie waarop de regel NIET mag afbreken. Zo blijft
-  # "naar signaal" bij elkaar en breekt de kop op de juiste plek.
-  h1: "Van ruis naar&nbsp;signaal"
-  lead: "Eén scherp narratief, getest bij je publiek. En een systeem waarmee iedereen hetzelfde verhaal vertelt, ook zonder mij. Groeien? Get your story straight."
-  cta_primary: "Plan een call"
-  cta_secondary: "Bekijk het aanbod"
+  label: "Joost Marsman · merkstrateeg en creative director"
+  h1: "Van ruis\nnaar signaal?"
+  lead:
+    - "25 jaar strategie, copy, creatie en eindredactie."
+    - "Nu beschikbaar voor interim en projecten."
+    - "16 tot 32 uur per week. Zolang de voorraad strekt."
+  # De polaroid die over de rand valt en naar 'Ik over mij' springt.
+  polaroid_image: "joost.jpg"
+  polaroid_caption: "Hello there"
 
-problem:
-  heading: "Vóór Chief Story"
+# Vijf zinnen ruis (klein, grijs, vervagen bij scrollen) en daaronder het signaal.
+# 'cursief: true' zet een ruiszin schuin.
+ruis:
   quotes:
-    # Boog: verandering → interne verwarring → buitenwereld
-    - "We zijn niet meer het bedrijf van drie jaar geleden."
-    - "Sales, marketing en directie vertellen elk een ander verhaal."
-    - "Onze mensen weten niet waar ons bedrijf voor staat."
-    - "We klinken precies hetzelfde als de concurrentie."
-    - "Na de pitch knikte iedereen, maar niemand kon het navertellen."
+    - text: "“We zijn niet meer het bedrijf van drie jaar geleden.”"
+    - text: "“Sales, marketing en directie vertellen elk een ander verhaal.”"
+      cursief: true
+    - text: "“Onze mensen weten niet waar ons bedrijf voor staat.”"
+    - text: "“We klinken precies hetzelfde als de concurrentie.”"
+    - text: "“Na de pitch knikte iedereen, maar niemand kon het navertellen.”"
+      cursief: true
+  signal: "Wil je van idee naar heldere communicatiestrategie, dan bel je Joost."
+  signal_name: "Paul Jansen, Ecclesia Risk & Benefits"
+  # De rode ster eronder; linkt naar /reviews.
+  button: "Lees meer reviews!"
 
-# De Route: drie stappen die op elkaar volgen. Elke stap heeft een kop
-# ('title', in het zwarte blok boven de kaart), een inleiding
-# ('description') en een blok met een klein kopje ('label') en tekst ('body').
-# 'price_note' is de kleine regel onder de prijs; die mag je weglaten.
-offer:
-  heading: "Wat kan ik voor je doen?"
-  cards:
-    - title: "Vinden"
-      description: "Positionering, een Minimum Lovable Story en de Chief Story Test, een mix van synthetische gebruikers en echte lezers. Voordat er een woord naar buiten gaat, weten we wat werkt."
-      price: "Vanaf € 3.500"
-    - title: "Vangen"
-      description: "Kernboodschappen, tone-of-voice en contentstrategie, vastgelegd in een Story System dat jullie zelf blijven gebruiken. Samen gebouwd, in jullie eigen omgeving."
-      price: "Vanaf € 5.000"
-    - title: "Vertellen"
-      description: "Blogpost, website, campagne, animatie of podcast, met jullie eigen mensen of met mij. Als Chief Story Officer of creative director. Samenwerking van 3 tot 12 maanden."
-      price: "In overleg"
+# De opklapbare blokken. In 'signaal' wordt [tekst](url) een link.
+werk:
+  label: "Werk waar ik trots op ben"
+  items:
+    - name: "MaatschapWij"
+      tag: "Platform, content & community"
+      image: "werk/maatschapwij.jpg"
+      ruis: "Als we op onze schermen kijken, zien we klimaatverandering, groeiende ongelijkheid, polarisatie en een failliet economisch systeem. En hoe meer slecht nieuws over ons wordt uitgestort, hoe machtelozer we ons voelen. Hoe draaien we dat om?"
+      signaal: "de uitdagingen zijn overal, maar positieve verandering ook. [MaatschapWij](https://maatschapwij.nu/) is hét inspiratieplatform voor een groen, gezond en verbonden Nederland. Om te laten zien dat je nooit te klein bent om impact te maken. Dat het wél kan. En dat het al gebeurt. Elke dag."
+      rol_label: "Mijn rollen:"
+      rollen: "creative director, team lead, copywriter, eindredacteur (2016-2021)"
+      resultaat:
+        - "Een platform dat al 10 jaar impact maakt"
+        - "62K volgers op social media"
+        - "10K nieuwsbrief abonnees"
+        - "een community van positieve changemakers"
+    - name: "Barentsz"
+      tag: "Merkstrategie, creative direction, copy"
+      image: "werk/barentsz.jpg"
+      ruis: "Barentsz heeft een unieke visie op duurzame houtbouw en opereert anders dan traditionele partijen. Door de grens tussen architect, bouwer en ontwikkelaar weg te halen bouwen ze slimmer, sneller en duurzamer. Maar als niemand anders zo denkt en werkt, hoe overtuig je ze dan?"
+      signaal: "we bouwden een merk waar bijna niemand aan merkdenken doet: [Barentsz Ontdekkingshuizen](https://barentsz.nl/). Van positionering, identiteit en tone of voice tot content en online marketing, en jarenlang als strategisch-creatief klankbord van de directie."
+      rol_label: "Mijn rollen:"
+      rollen: "merkstrateeg, creative director, copywriter (2015-2025)"
+    - name: "Thirteen Barrels"
+      tag: "Magazine"
+      image: "werk/thirteen-barrels.jpg"
+      ruis: "SAAM Restaurant is een fine dining restaurant met een uniek verhaal dat draait om meer dan lekker eten alleen. Genieten van de goede dingen des levens kan hand in hand gaan met goed doen voor elkaar en de planeet. Maar hoe geef je dat gedachtegoed mee aan je gasten?"
+      signaal: "een art-heavy magazine over eten, wijn en ondernemen dat op niets anders lijkt. Verhalen, interviews, kunst en fotografie, en elke editie rond een eigen thema. Alleen voor gasten. Snel [een tafel reserveren](https://www.saamrestaurant.nl/) dus."
+      rol_label: "Mijn rollen:"
+      rollen: "concept, redactie en eindredactie (2020-2027)"
+    - name: "KRAGD Notarissen"
+      tag: "Merkstrategie, copy en content"
+      image: "werk/kragd.jpg"
+      ruis: "elk notariskantoor wil het liefst zoveel mogelijk aktes passeren in zo weinig mogelijk uren. Dat is het overheersende beeld. Wie daar tegenin gaat, heeft iets uit te leggen. En een notaris voor wie die akte slechts het alibi is om aan tafel te komen, is zeker niet voor iedereen. Hoe zorg je dat de juiste opdrachtgevers én kandidaten je weten te vinden?"
+      signaal: "[KRAGD Notarissen](https://kragd.nl/) kiest radicaal voor ondernemingen en ondernemende mensen. Vanuit een glasheldere visie: als notaris kun je maximaal van waarde zijn wanneer je de vraag achter de vraag kunt achterhalen en beantwoorden. Dat geeft ondernemende mensen de vrijheid om het beste uit zichzelf te halen. De akte is het sluitstuk."
+      rol_label: "Mijn rol:"
+      rollen: "merkstrateeg, copywriter (2021- heden)"
 
-why:
-  label: "Over Joost Marsman"
-  image: "/joost2.jpg"
-  linkedin: "https://www.linkedin.com/in/joost-marsman-4684b1"
-  heading: "Een goed verhaal emotioneert, inspireert en activeert"
+# Het zwarte blok 'Ik over mij'. In 'body' wordt [tekst](url) een link.
+over:
+  label: "Ik over mij"
+  heading: "Alles begint met een goed verhaal"
   body:
-    - "Als copywriter, merkstrateeg en creatief ondernemer help ik al drie decennia mensen en merken hun verhaal beter te vertellen, van startups tot multinationals. Een bedrijf zonder verhaal is zielloos en een verhaal zonder systeem is zinloos. Daarom help ik je niet alleen het signaal te vinden, maar ook het te versterken."
-    - "AI voegt pas iets toe als het fundament van jezelf is. Je Story System bestaat uit een database, een LLM en managed skills. Ik richt het in, het blijft van jou. AI doet de techniek; schrijven, denken en kiezen doen we zelf."
+    - "Als copywriter, merkstrateeg en creatief ondernemer help ik al een kwart eeuw mensen en merken hun verhaal beter te vertellen, van startups tot multinationals en van CEO's tot artiesten. Er is veel veranderd sinds ik begon, maar sommige dingen blijven hetzelfde. Een bedrijf zonder verhaal is nog altijd zielloos en een verhaal zonder systeem zinloos. Daarom help ik je niet alleen het signaal te vinden, maar ook het te versterken."
+    - "En bij dat laatste is wél iets wezenlijks veranderd. Met AI bouw ik systemen die het verhaal van mijn opdrachtgevers elke dag helpen vertellen. Slimmer, sneller en consistenter dan vroeger. Schrijven, denken, oordelen en kiezen blijft mensenwerk. Ik weet wat de machine kan ... en wat niet. Daarover schrijf ik onder meer in [Adformatie](https://www.adformatie.nl/communicatie/artificial-intelligence/we-kunnen-steeds-meer-met-ai-maar-begrijpen-steeds-minder)."
+  # De tweede polaroid linkt naar de playlist met liedjes voor anderen.
+  polaroid_image: "joost2.jpg"
+  note: "Deze schreef\nik ook"
+  spotify: "https://open.spotify.com/playlist/0MHIZMoMTXr9OPp10T20aX"
+  linkedin: "https://www.linkedin.com/in/joost-marsman-4684b1"
 
-# Reviews staan op twee plekken: de homepage toont per klant alleen de
-# 'highlight' (één zin), de pagina /reviews toont de volledige tekst ('full').
-# Een klant zonder 'highlight' staat alleen op /reviews, niet op de homepage.
-# Een *woord* tussen sterretjes wordt cursief.
+# De logo's op zwart. 'logo' is een bestand in src/assets/logos/ (wit op transparant).
+# 'role' staat er in handschrift onder; \n is een nieuwe regel.
+logos:
+  label: "Ik werkte ook voor"
+  items:
+    - name: "Koninklijk Nederlands Genootschap voor Fysiotherapie"
+      logo: "kngf-wit.png"
+      width: 250
+      role: "ledenwerving- &\nactivatiecampagnes"
+    - name: "Medimo"
+      logo: "medimo-wit.png"
+      height: 56
+      role: "Branding &\ncontentmarketing"
+    - name: "Ecclesia Risk & Benefits"
+      logo: "ecclesia-wit.png"
+      height: 76
+      role: "Communicatiestrategie &\ncontentcreatie"
+    - name: "Vereniging Eigen Huis"
+      logo: "veh-wit.png"
+      width: 240
+      role: "Merkstrategie &\ncorporate copy"
+
+# Het contactblok, op de homepage en op /reviews.
+contact:
+  heading: "Mail me"
+  email: "joostmarsman@me.com"
+  cv: "/joost-marsman-cv.pdf"
+  cv_label: "Download cv"
+  linkedin_label: "LinkedIn"
+  credits:
+    - "Photo’s by Tony Docekal"
+    - "Website by Claude & me"
+
+# De pagina /reviews. De eerste review staat open, de rest klapt open als je erop klikt.
+# 'quote' is de zin die groot en cursief staat; 'full' de volledige tekst.
+# 'logo' is een bestand in src/assets/logos/ (zwart op transparant).
+# Een *woord* tussen sterretjes in 'full' wordt cursief.
 reviews:
-  heading: "Na Chief Story"
-  link_label: "Lees de volledige reviews"
-  page_heading: "Wat opdrachtgevers zeggen"
-  page_lead: "Hoe het is om met mij te werken? Dat laat ik graag aan de ervaringsdeskundigen over…"
+  page_title: "Wat opdrachtgevers zeggen"
+  page_label: "Reviews"
+  page_heading: "Wat zeggen\nopdrachtgevers?"
+  page_lead: "Hoe het is om met mij te werken? Dat laat ik graag aan de ervaringsdeskundigen over."
   # Alleen voor Google en het browsertabblad; staat niet op de pagina zelf.
   page_description: "Vier opdrachtgevers over werken met Chief Story: positionering, merkverhaal en een systeem dat het verhaal elke dag vertelt."
   items:
-    - name: "Johan Geleijns"
-      company: "SAOZ advies in onroerende zaken"
-      highlight: "We weten nog steeds met nieuwe invalshoeken ons verhaal te vertellen."
-      full:
-        - "De samenwerking begon met het schrijven van onze blogposts en nieuwsbrieven, en groeide uit tot een totaalpakket, van contentmarketing tot strategie en soms zelfs bijna sales. Joost kan als geen ander de kernboodschappen uit gesprekken halen, actief meepraten over de strategie en meedenken over de positionering van je bedrijf. We zijn samen zo’n tien jaar geleden begonnen met het claimen van autoriteit. Dat is ruimschoots gelukt. En we weten nog steeds met nieuwe invalshoeken ons verhaal te vertellen. Joost denkt inmiddels ook mee over AI oplossingen voor onze werkzaamheden."
-    - name: "Derk Jan Wentink"
-      company: "Barentsz Ontdekkingshuizen"
-      full:
-        - "We hebben Joost ingeschakeld toen Barentsz net begon, voor de vragen die ertoe doen: wat is Barentsz, welk probleem lossen we op en welk verhaal vertellen we daaromheen? Kortom: de positionering. Gaandeweg werd zijn rol vooral die van klankbord. Periodiek herijken van waar we mee bezig zijn, wie onze doelgroep is, hoe we herkenbaar blijven als de markt verandert."
-        - "Iemand van buiten zit niet in de tunnel waarin je als ondernemer zit. Zo werk je áán je bedrijf in plaats van erin. Dat hoor je in elke *business talk*, maar er tijd voor vrijmaken is een tweede. Merkdenken is in de bouwwereld ongebruikelijk. Daarmee onderscheiden we ons, en de markt herkent dat. Onze deelname aan Provada was bijvoorbeeld een stap die we zelf niet zo snel hadden gezet. Joost wist dat we daar moesten staan. En het bleek een goede zet."
-    - name: "Richard Verbeek"
-      company: "KRAGD Notarissen"
-      highlight: "Een concurrent zou ik nooit naar hem doorverwijzen. Dat zegt denk ik alles."
-      full:
-        - "We vroegen Joost om de teksten op onze website te herschrijven. Het werd een nieuwe website, een opgefrist logo én een nieuwe tekst. Maar het belangrijkste gebeurde daarnaast: we zijn zelfbewuster naar KRAGD gaan kijken en dat veel meer gaan uitdragen."
-        - "Joost probeert eerst je bedrijf en wat jou anders maakt heel goed te begrijpen, stelt nieuwsgierige vragen en komt dan met heldere ideeën om de ziel van je bedrijf in woorden en beelden te gieten. Dat hadden we van tevoren niet verwacht. We opereren nu met meer zelfvertrouwen en maken duidelijkere keuzes in wat we wel en niet doen. We zijn trotser op wat we doen, en dat trekt nieuwe klanten én collega's aan. Een concurrent zou ik nooit naar hem doorverwijzen. Dat zegt denk ik alles."
     - name: "Paul Jansen"
       company: "EBC Nederland / Ecclesia"
-      highlight: "Wil je van idee naar heldere communicatiestrategie, dan bel je Joost."
+      logo: "ecclesia-zwart.png"
+      quote: "Wil je van idee naar heldere communicatiestrategie, dan bel je Joost."
       full:
         - "Als vakspecialist word je blind voor de simpele vraag: hoe vertaal je wat je doet naar communicatie die mensen begrijpen? Wij lieten een buitenstaander naar onze wereld kijken. Joost stelde de juiste vragen, maar ook onverwachte vragen die een ander licht op de zaken wierpen. Vervolgens vertaalde hij dat in een heldere boodschap die een groot publiek begreep en aansprak."
         - "Wat hij voor ons deed: moeilijke financiële zaken omzetten in communicatie die uitnodigt tot het gesprek. Wij zagen daardoor scherper dat een heldere boodschap bepalend is voor je aantrekkelijkheid en acquisitie. Wil je van idee naar heldere communicatiestrategie, dan bel je Joost. Bel je niet, dan mis je in elk geval de kans om eens anders naar je business te kijken."
-
-contact:
-  heading: "Waar zit de ruis in jouw verhaal?"
-  lead: "Geen blablaverhalen. Wel een eerlijk gesprek over waar je staat, wat je nodig hebt en of ik je daarbij kan helpen. Zero strings attached."
-
-  # Het adres dat op de site staat: in de contactsectie, in de footer en in
-  # de foutmelding van het formulier.
-  email: "joostmarsman@me.com"
-
-  # De sleutel van web3forms bepaalt wáár ingevulde formulieren aankomen.
-  # Die is bij web3forms gekoppeld aan één e-mailadres — verander je het
-  # bezorgadres, dan hoort hier een nieuwe sleutel. Haal hem op via
-  # web3forms.com. Geen geheim: hij staat gewoon in de HTML van de pagina.
-  web3forms_key: "1c03268a-f812-4011-b075-98b12b9355d7"
+    - name: "Richard Verbeek"
+      company: "KRAGD Notarissen"
+      logo: "kragd-zwart.png"
+      quote: "Een concurrent zou ik nooit naar hem doorverwijzen."
+      full:
+        - "We vroegen Joost om de teksten op onze website te herschrijven. Het werd een nieuwe website, een opgefrist logo én een nieuwe tekst. Maar het belangrijkste gebeurde ernaast: we zijn zelfbewuster naar KRAGD gaan kijken en dat veel meer gaan uitdragen. Joost probeert eerst je bedrijf en wat jou anders maakt heel goed te begrijpen, stelt nieuwsgierige vragen en komt dan met heldere ideeën om de ziel van je bedrijf in woord en beeld te vangen. Dat hadden we van tevoren niet verwacht."
+        - "We opereren nu met meer zelfvertrouwen en maken duidelijkere keuzes in wat we wel en niet doen. We zijn trotser op wat we doen, en dat trekt nieuwe klanten én collega's aan. Een concurrent zou ik nooit naar hem doorverwijzen. Dat zegt denk ik alles."
+    - name: "Johan Geleijns"
+      company: "SAOZ advies in onroerende zaken"
+      logo: "saoz-zwart.png"
+      quote: "We weten nog steeds met nieuwe invalshoeken ons verhaal te vertellen."
+      full:
+        - "De samenwerking begon met het schrijven van onze blogposts en nieuwsbrieven, en groeide uit tot een totaalpakket, van contentmarketing tot strategie en soms zelfs bijna sales. Joost kan als geen ander de kernboodschappen uit gesprekken halen, actief meepraten over de strategie en meedenken over de positionering van je bedrijf."
+        - "We zijn samen zo'n tien jaar geleden begonnen met het claimen van autoriteit. Dat is ruimschoots gelukt. En we weten nog steeds met nieuwe invalshoeken ons verhaal te vertellen. Joost denkt inmiddels ook mee over AI oplossingen voor onze werkzaamheden."
+    - name: "Derk Jan Wentink"
+      company: "Barentsz Ontdekkingshuizen"
+      logo: "barentsz-zwart.png"
+      logo_groot: true
+      quote: "Joost wist dat we daar moesten staan. En het bleek een goede zet."
+      full:
+        - "We hebben Joost ingeschakeld toen Barentsz net begon, voor de vragen die ertoe doen: wat is Barentsz, welk probleem lossen we op en welk verhaal vertellen we daaromheen? Kortom: de positionering. Gaandeweg werd zijn rol vooral die van klankbord. Periodiek herijken van waar we mee bezig zijn, wie onze doelgroep is, hoe we herkenbaar blijven als de markt verandert."
+        - "Iemand van buiten zit niet in de tunnel waarin je als ondernemer zit. Zo werk je áán je bedrijf in plaats van erin. Dat hoor je in elke *business talk*, maar er tijd voor vrijmaken is een tweede."
+        - "Merkdenken is in de bouwwereld ongebruikelijk. Daarmee onderscheiden we ons, en de markt herkent dat. Onze deelname aan Provada was bijvoorbeeld een stap die we zelf niet zo snel hadden gezet. Joost wist dat we daar moesten staan. En het bleek een goede zet."
 ---

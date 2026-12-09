@@ -40,6 +40,13 @@ Een citaat staat in DM Serif Display Italic (`citaat`). De tekst lijnt uit op de
 6. **De diagonaal deelt het vlak.** Hoek `diagonaal-hoek` (70,5°), van rand tot rand, `papier` links, `vlak` rechts. Naast de diagonaal geen andere grijze vlakken: scheiding maak je met `haarlijn` en wit.
 7. **Secties op de site wisselen van vlak, zonder lijnen ertussen.** Geen haarlijnen tussen secties: de kleurwissel is de scheiding. De Vóór-sectie staat op `vlak` (#F0EFEB), de over-sectie op `vlak-donker` (#44433F) met alle tekst in `papier`. Op `vlak-donker` geen rood.
 
+### Uitzonderingen op de site (sinds 9 december 2026)
+
+- **Zwart als achtergrond.** Hero, over-sectie, logo's, contact en header staan op `inkt`. Daarop mag rood: het teken en de grote wig in de hero.
+- **De reviewster.** Eén rode, gevulde ster met "Lees meer reviews!" onder het klantcitaat. Bewuste uitzondering op regel 4: de enige plek op de site waar rood een vlak mag zijn, naast de sticker.
+- **Handschrift.** Reenie Beanie alleen voor wat met de hand geschreven lijkt: tekst op polaroids, de rollen onder de logo's en de notitie bij de Spotify-polaroid. Nooit voor koppen, knoppen of lopende tekst.
+- **Polaroids.** Zwart-witfoto in een witte polaroidrand, scheef geplaatst. Dit is de vorm waarin foto's van Joost op de site staan.
+
 ## Logo
 
 Het teken: twee schuine wiggen met een platte top, zacht afgeronde hoeken en een licht afgeknotte punt. Een aanhalingsteken zonder bolletje. Het woordmerk: "Chief Story" in Inter Tight 600, letterspatiëring −0,02em. Het contrast met de rest van de typografie is bewust: het woordmerk staat apart.
@@ -85,10 +92,10 @@ Gecontroleerd op de live site (9 november 2026):
 | **DM Serif Display 400, rechtop** — jouw stem | H1, sectiekoppen, primaire knop, Plan een call in de navigatie, prijzen, namen bij reviews | `display`, `kop`, `knop` |
 | **DM Serif Display 400, cursief** — de stem van de ander | Citaten van één zin: het signaal, de Vóór-quotes, review-highlights | `citaat`, `citaat-klein` |
 | **DM Sans 400–600** — de uitleg | Lopende tekst, lead, labels, volledige reviews, ghost-knop en tekstlinks zonder knopvorm (500) | `lead`, `tekst`, `label`, `knop-ghost` |
-| **Inter Tight 600** | Alleen het woordmerk | `woordmerk` |
+| **Inter Tight 600** | Het woordmerk, en de namen van opdrachtgevers in de werklijst (bij hover wisselen die naar DM Serif Display cursief) | `woordmerk` |
 
 - DM Serif Display heeft maar één snede: vraag nooit om vet (`font-synthesis-weight: none` op de site).
-- **Twee families plus het woordmerk.** Eén serif voor de stemmen (rechtop: Chief Story, cursief: de ander), één sans voor de uitleg, en Inter Tight alleen voor het woordmerk.
+- **Twee families plus het woordmerk.** Eén serif voor de stemmen (rechtop: Chief Story, cursief: de ander), één sans voor de uitleg, en Inter Tight voor het woordmerk. Sinds 9 december 2026 ook voor de namen van opdrachtgevers in de werklijst op de site; verder nergens.
 - **Cursief is voor één zin.** Langer dan één zin, zoals een volledige review, staat in DM Sans `tekst`, zonder wig.
 - **Fraunces vervalt helemaal**, ook het oude aanhalingsteken uit Fraunces Italic 700. Op de site kan de Fraunces-regel uit de Google Fonts-link.
 - De lettertypen staan als bestanden in dit systeem (fonts/), zodat ze ook hier goed weergeven.

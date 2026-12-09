@@ -1,4 +1,4 @@
-# Korte adressen om te delen. chiefstory.nl/aanbod leest prettiger in een
-# bericht dan chiefstory.nl/#aanbod, en komt op dezelfde plek uit.
-/aanbod    /#aanbod    301
+# Korte adressen om te delen. /aanbod bestond tot december 2026 en gaat nu
+# naar het werk; /contact springt naar het contactblok.
+/aanbod    /#werk      301
 /contact   /#contact   301

@@ -2,714 +2,752 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import Contact from '../components/Contact.astro';
 import Wig from '../components/Wig.astro';
 import { getEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import { beeld } from '../lib/beeld';
+import { inline, regels } from '../lib/tekst';
 
 const page = await getEntry('pages', 'home');
-const { meta, hero, problem, offer, why, reviews, contact } = page.data;
+const { meta, hero, ruis, werk, over, logos, contact } = page!.data;
 
-// Foto's staan in src/assets zodat Astro ze schaalt en naar WebP omzet.
-// In home.md staat alleen de bestandsnaam, bijvoorbeeld "/joost.jpg".
-const assets = import.meta.glob<{ default: ImageMetadata }>(
-  '/src/assets/*.{jpg,jpeg,png,webp,avif}',
-  { eager: true }
-);
-
-const beeld = (pad: string) => {
-  const sleutel = `/src/assets/${pad.replace(/^\//, '')}`;
-  const bestand = assets[sleutel];
-  if (!bestand) {
-    const beschikbaar = Object.keys(assets).map((k) => k.replace('/src/assets/', ''));
-    throw new Error(
-      `Afbeelding "${pad}" bestaat niet in src/assets/.\n` +
-        `Beschikbaar: ${beschikbaar.join(', ') || '(map is leeg)'}\n` +
-        `Pas de bestandsnaam aan in src/content/pages/home.md.`
-    );
-  }
-  return bestand.default;
-};
+// De punten van de rode reviewster (16 punten, uitgerekend, niet met de hand).
+const ster = Array.from({ length: 32 }, (_, i) => {
+  const r = i % 2 === 0 ? 100 : 82;
+  const a = (Math.PI * i) / 16 - Math.PI / 2;
+  return `${(100 + r * Math.cos(a)).toFixed(1)},${(100 + r * Math.sin(a)).toFixed(1)}`;
+}).join(' ');
 ---
 
 <BaseLayout title={meta.title} description={meta.description}>
   <Nav />
 
   <main>
-
-    <!-- Hero -->
+    <!-- Hero: zwart, met het grote teken over de rechterrand -->
     <section class="hero">
-      <div class="container">
-        <div class="hero-inner">
-          <div class="hero-text">
-            {hero.eyebrow && <p class="eyebrow">{hero.eyebrow}</p>}
-            <h1 set:html={hero.h1.replace('\n', '<br />')} />
-            <p class="lead">{hero.lead}</p>
-            <div class="hero-cta">
-              <a href="#contact" class="btn-primary">{hero.cta_primary}</a>
-              <a href="#aanbod" class="btn-ghost">{hero.cta_secondary}</a>
-            </div>
-          </div>
-          <div class="hero-image">
-            <Image
-              src={beeld(hero.image)}
-              alt="Joost Marsman – Chief Story"
-              width={1000}
-              height={1000}
-              widths={[500, 1000]}
-              sizes="(max-width: 768px) 92vw, 500px"
-              format="webp"
-              quality={80}
-              loading="eager"
-            />
-          </div>
-        </div>
+      <Wig class="hero-wig" />
+      <div class="wrap">
+        <p class="hero-label">{hero.label}</p>
+        <h1 set:html={regels(hero.h1)} />
+        <p class="hero-lead">{hero.lead.map((r, i) => <>{i > 0 && <br />}{r}</>)}</p>
       </div>
     </section>
 
-    <!-- Quotes: vijf herkenbare uitspraken onder de kop "Vóór"; de reviews eronder zijn "Na" -->
-    <section class="section-problem">
-      <div class="container">
-        <div class="section-header">
-          <h2>{problem.heading}</h2>
-        </div>
-        <div class="quote-slider" id="quoteSlider">
-          <div class="quote-viewport">
-            <div class="quote-track">
-              {problem.quotes.map((q, i) => (
-                <blockquote class="quote-slide" data-index={i}>
-                  <Wig class="quote-open" />
-                  <span class="quote-text">{q}</span>
-                </blockquote>
-              ))}
-            </div>
-          </div>
-          <div class="quote-dots">
-            {problem.quotes.map((_, i) => (
-              <button class={`quote-dot${i === 0 ? ' is-active' : ''}`} data-index={i} aria-label={`Quote ${i + 1}`} />
-            ))}
-          </div>
-        </div>
+    <!-- De polaroid valt over de rand van de hero en springt naar 'Ik over mij' -->
+    <div class="zwever-houder">
+      <div class="wrap">
+        <a href="#over" class="zwever" aria-label="Over Joost Marsman">
+          <Image src={beeld(hero.polaroid_image)} alt="" width={680} widths={[340, 680]} sizes="340px" />
+          <span class="pol-tekst">{hero.polaroid_caption}</span>
+        </a>
       </div>
-    </section>
+    </div>
 
-    <!-- Reviews: één zin per klant; de volledige teksten staan op /reviews -->
-    <section class="section-reviews" id="reviews">
-      <div class="container">
-        <div class="section-header">
-          <h2>{reviews.heading}</h2>
-        </div>
-        <div class="reviews-grid">
-          {reviews.items.filter((r) => r.highlight).map((r) => (
-            <figure class="review">
-              <blockquote>
-                <Wig class="review-open" />
-                <p>{r.highlight}</p>
-              </blockquote>
-              <figcaption>
-                <span class="review-name">{r.name}</span>
-                <span class="review-company">{r.company}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <p class="reviews-more">
-          <a href="/reviews" class="btn-ghost">{reviews.link_label} &rarr;</a>
-        </p>
-      </div>
-    </section>
-
-    <!-- Waarom Chief Story -->
-    <section class="section-why">
-      <div class="container">
-        <div class="why-inner">
-          <div class="why-image">
-            <Image
-              src={beeld(why.image)}
-              alt="Joost Marsman – Chief Story"
-              width={880}
-              height={880}
-              widths={[440, 880]}
-              sizes="(max-width: 900px) 92vw, 440px"
-              format="webp"
-              quality={80}
-              loading="lazy"
-            />
+    <div class="licht">
+      <!-- Ruis wordt signaal -->
+      <section class="ruis-sectie">
+        <div class="wrap">
+          <div class="ruis">
+            {ruis.quotes.map((q, i) => <p class={`r${i + 1}`} style={q.cursief ? 'font-style:italic' : undefined}>{q.text}</p>)}
           </div>
-          <div class="why-text">
-            <span class="label">{why.label}</span>
-            <h2>{why.heading}</h2>
-            {why.body.map((p) => <p>{p}</p>)}
-            <a
-              href={why.linkedin}
-              class="social-link"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Joost Marsman op LinkedIn"
-            >
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-                <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
-              </svg>
+          <div class="signaal">
+            <Wig class="signaal-wig" />
+            <p class="signaal-zin">{ruis.signal}</p>
+            <p class="signaal-naam">{ruis.signal_name}</p>
+          </div>
+          <div class="ster-houder">
+            <a href="/reviews" class="ster">
+              <svg viewBox="0 0 200 200" aria-hidden="true"><polygon points={ster} /></svg>
+              <span>{ruis.button}</span>
             </a>
           </div>
         </div>
+      </section>
+
+      <!-- Werk: opklapbare blokken, er staat er steeds maar één open -->
+      <section id="werk" class="werk">
+        <div class="wrap">
+          <p class="label rood">{werk.label}</p>
+          {werk.items.map((w) => (
+            <details name="werk" class="case">
+              <summary class="row">
+                <span class="nm">{w.name}</span>
+                <span class="rechts"><span class="meta">{w.tag}</span><span class="plus" aria-hidden="true">+</span></span>
+              </summary>
+              <div class="case-inhoud">
+                <Image src={beeld(w.image)} alt={w.name} widths={[480, 960]} sizes="(max-width: 640px) 100vw, 480px" class="case-beeld" />
+                <div class="case-tekst">
+                  <p><strong>De ruis:</strong> {w.ruis}</p>
+                  <p><strong>Het signaal:</strong> <Fragment set:html={inline(w.signaal)} /></p>
+                  <p><strong>{w.rol_label}</strong> {w.rollen}</p>
+                  {w.resultaat && (
+                    <>
+                      <p class="res-kop"><strong>Het resultaat:</strong></p>
+                      <ul>{w.resultaat.map((r) => <li>{r}</li>)}</ul>
+                    </>
+                  )}
+                </div>
+              </div>
+            </details>
+          ))}
+          <div class="slotlijn"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Ik over mij -->
+    <section id="over" class="over">
+      <div class="wrap cols">
+        <div class="over-links">
+          <p class="label grijs">{over.label}</p>
+          <h2 class="echo-kop">{over.heading}</h2>
+          <div class="echo">
+            <a href={over.spotify} target="_blank" rel="noopener" class="echo-link" aria-label="Liedjes die Joost Marsman voor anderen schreef, op Spotify">
+              <Image src={beeld(over.polaroid_image)} alt="" width={440} widths={[220, 440]} sizes="220px" />
+              <span class="spotify">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"></circle><path d="M6.2 9.3c3.9-1.1 8.4-.8 11.8 1.2M6.9 12.6c3.2-.9 6.8-.6 9.6 1M7.6 15.7c2.5-.6 5.2-.4 7.3.8" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"></path></svg>
+              </span>
+            </a>
+            <div class="notitie" aria-hidden="true">
+              <span class="notitie-inhoud">
+                <span class="notitie-tekst" set:html={regels(over.note)} />
+                <svg viewBox="0 0 70 44"><path d="M6 4 C14 28 36 38 64 32"></path><path d="M64 32 L53 25 M64 32 L54 40"></path></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+        <div class="over-rechts">
+          {over.body.map((p) => <p set:html={inline(p)} />)}
+          <a href={over.linkedin} target="_blank" rel="noopener" class="li-link" aria-label="Joost Marsman op LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- Aanbod -->
-    <section class="section-offer" id="aanbod">
-      <div class="container">
-        <div class="section-header">
-          <h2>{offer.heading}</h2>
-        </div>
-        <div class="offer-grid">
-          {offer.cards.map((card) => (
-            <div class="offer-card">
-              <h3 class="offer-badge">{card.title}</h3>
-              <p class="offer-intro">{card.description}</p>
-              <div class="offer-footer">
-                <span class="price">{card.price}</span>
-                {card.price_note && <span class="price-note">{card.price_note}</span>}
+    <!-- Logo's -->
+    <section class="logos">
+      <div class="wrap">
+        <p class="label grijs lijn">{logos.label}</p>
+        <div class="logo-raster">
+          {logos.items.map((l) => (
+            <div class="logo-item">
+              <div class="logo-vak">
+                <Image
+                  src={beeld(l.logo, 'logos/')}
+                  alt={l.name}
+                  width={l.width ? l.width * 2 : undefined}
+                  height={l.height ? l.height * 2 : undefined}
+                  style={l.width ? `width:${l.width / 16}rem` : `height:${(l.height ?? 56) / 16}rem`}
+                />
               </div>
+              <span class="hand" set:html={regels(l.role)} />
             </div>
           ))}
         </div>
       </div>
     </section>
-
-    <Contact contact={contact} />
-
   </main>
 
-  <Footer email={contact.email} />
+  <Footer contact={contact} linkedin={over.linkedin} lijn />
 </BaseLayout>
 
+<script>
+  // Browsers zonder scroll-gekoppelde animaties (Safari, Firefox) laten de ruis
+  // vervagen zodra het signaal in beeld komt.
+  if (!CSS.supports('animation-timeline: view()')) {
+    const ruis = document.querySelector('.ruis');
+    const signaal = document.querySelector('.signaal');
+    if (ruis && signaal && 'IntersectionObserver' in window) {
+      new IntersectionObserver(
+        (entries) => entries.forEach((e) => ruis.classList.toggle('vervaagd', e.isIntersecting)),
+        { rootMargin: '0px 0px -35% 0px' }
+      ).observe(signaal);
+    }
+  }
+</script>
+
 <style>
-  /* Hero */
-  /* De diagonaal: twee vlakken in de hoek van het teken (70,5°).
-     Op de site ligt alleen de hoek vast, de positie niet (brand/components/Diagonaal.md). */
-  .hero {
-    padding: 4rem 0 3.5rem;
-    background: linear-gradient(109.5deg, var(--papier) 66%, var(--vlak) 66%);
-  }
-
-  .hero-inner {
-    display: grid;
-    grid-template-columns: 1fr 500px;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .hero-text {
-    max-width: 600px;
-  }
-
-  .hero-image {
-    position: relative;
-  }
-
-  .hero-image img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .eyebrow {
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-secondary);
-    margin-bottom: 1.5rem;
-  }
-
-  h1 {
-    font-size: clamp(3.75rem, 8vw, 7rem);
-    font-weight: 400;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-    margin-bottom: 1.5rem;
-  }
-
-  .lead {
-    font-size: clamp(1rem, 2vw, 1.2rem);
-    color: var(--text-secondary);
-    max-width: 560px;
-    margin-bottom: 2.5rem;
-    line-height: 1.65;
-  }
-
-  .hero-cta {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  /* Buttons */
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    background: var(--text);
-    color: #fff;
-    font-family: var(--font-heading);
-    font-weight: 400;
-    font-size: 0.95rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
-    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
-  }
-
-  .btn-primary:hover {
-    background: var(--wit);
-    color: var(--text);
-    box-shadow: inset 0 0 0 1.5px var(--text);
-  }
-
-  .btn-primary.btn-large {
-    font-size: 1.05rem;
-    padding: 0.9rem 2rem;
-  }
-
-  /* Ghost-knop: haarlijn, bij mouse-over zwart (brand/components/Knop.md). */
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--text);
-    padding: 0.75rem 1.5rem;
-    border-radius: 8px;
-    box-shadow: inset 0 0 0 1px var(--border);
-    transition: background 0.15s, color 0.15s, box-shadow 0.15s;
-  }
-
-  .btn-ghost:hover {
-    background: var(--text);
-    color: var(--bg);
-    box-shadow: inset 0 0 0 1px var(--text);
-  }
-
-  /* Section basics */
-  .section-header {
-    margin-bottom: 2.25rem;
-  }
-
+  /* ---------- Gedeeld ---------- */
   .label {
-    display: block;
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.75rem;
   }
+  .rood { color: var(--wigrood); }
+  .grijs { color: #b8b6b0; }
 
-  .section-intro {
-    max-width: 620px;
-    margin-top: 1rem;
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    line-height: 1.7;
-  }
-
-  .section-header h2 {
-    font-size: clamp(2.6rem, 4.5vw, 3.5rem);
-  }
-
-  .section-offer .section-header {
-    text-align: center;
-    /* Ruim, omdat de koppen van de kaarten boven de rand uitsteken. */
-    margin-bottom: 4.75rem;
-  }
-
-
-  .section-offer .section-header h2 {
-    font-size: clamp(2.9rem, 5.5vw, 4.25rem);
-  }
-
-  /* Probleem */
-  .section-problem {
-    padding: 4rem 0;
-    background: var(--vlak);
-  }
-
-  /* De quotes staan alleen in de sectie: één gecentreerde kolom. */
-  .quote-slider {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    max-width: 44rem;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .quote-viewport {
-    overflow: hidden;
-  }
-
-  .quote-track {
-    display: flex;
-    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  .quote-slide {
-    flex: 0 0 100%;
-    min-width: 0;
-  }
-
-  /* Het teken van Chief Story boven het citaat (brand/logo). */
-  .section-problem :global(.quote-open) {
-    width: clamp(3rem, 6vw, 4.5rem);
-    margin: 0 auto 1.25rem;
-  }
-
-  /* De stem van de ander: DM Serif Display cursief (brand/README.md › Typografie). */
-  .quote-text {
-    display: block;
-    font-family: var(--font-heading);
-    font-style: italic;
-    font-size: clamp(1.4rem, 2.5vw, 2rem);
-    font-weight: 400;
-    line-height: 1.35;
-    color: var(--text);
-  }
-
-  .quote-dots {
-    display: flex;
-    justify-content: center;
-    gap: 0.25rem;
-  }
-
-  /* De knop is 24x24 zodat hij op een telefoon te raken is; het zichtbare
-     bolletje blijft 6px en wordt als pseudo-element in het midden getekend. */
-  .quote-dot {
-    width: 24px;
-    height: 24px;
-    display: grid;
-    place-items: center;
-    border: none;
-    background: none;
-    cursor: pointer;
-    padding: 0;
-  }
-
-  .quote-dot::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--border);
-    transition: background 0.2s, transform 0.2s;
-  }
-
-  .quote-dot.is-active::before {
-    background: var(--text);
-    transform: scale(1.4);
-  }
-
-  /* Aanbod */
-  .section-offer {
-    padding: 4rem 0;
-    background: var(--color-3);
-  }
-
-  .offer-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-  }
-
-  .offer-card {
-    /* Bovenaan extra ruimte: de kop hangt half over de rand. */
-    padding: 3.5rem 2rem 2rem;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
+  /* ---------- Hero ---------- */
+  .hero {
     position: relative;
-    background: #FFFFFF;
+    overflow: hidden;
+    background: var(--inkt);
+    color: var(--papier);
   }
 
-  /* De kop van de stap: een zwart blok met lichte letters, half over de
-     bovenrand van de kaart. */
-  .offer-badge {
+  .hero :global(.hero-wig) {
     position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: var(--text);
-    color: var(--bg);
-    font-family: var(--font-heading);
-    font-size: 1.75rem;
-    font-weight: 400;
-    line-height: 1.2;
-    padding: 0.55rem 2rem 0.65rem;
-    border-radius: 99px;
+    right: -5.625rem;
+    top: 1.5rem;
+    width: 38.75rem;
+  }
+
+  .hero .wrap {
+    position: relative;
+    padding-top: 7.5rem;
+    padding-bottom: 8.75rem;
+  }
+
+  .hero-label {
+    margin-bottom: 2rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+
+  h1 {
+    font-size: clamp(4.5rem, 12vw, 11rem);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    max-width: 62.5rem;
+  }
+
+  .hero-lead {
+    margin-top: 3rem;
+    max-width: 35rem;
+    font-size: 1.375rem;
+    line-height: 1.5;
+  }
+
+  /* ---------- Polaroid in de hero ---------- */
+  .zwever-houder {
+    position: relative;
+    height: 0;
+    z-index: 3;
+  }
+
+  .zwever-houder .wrap {
+    position: relative;
+  }
+
+  .zwever {
+    position: absolute;
+    right: 12.5rem;
+    top: -11.875rem;
+    width: 21.25rem;
+    padding: 1.125rem 1.125rem 0;
+    background: var(--wit);
+    color: var(--inkt);
+    transform: rotate(14deg);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.18);
+    transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.35s;
+  }
+
+  .zwever:hover,
+  .zwever:focus-visible {
+    transform: rotate(6deg) translateY(-14px) scale(1.04);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.34), 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .zwever :global(img),
+  .echo-link :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.1);
+  }
+
+  .pol-tekst {
+    display: block;
+    height: 4.75rem;
+    line-height: 4.375rem;
+    text-align: center;
+    font-family: 'Reenie Beanie', cursive;
+    font-size: 2.875rem;
+    transform: rotate(-3deg);
     white-space: nowrap;
   }
 
-  /* Lopende tekst links uitgelijnd: gecentreerd leest een alinea van
-     deze lengte slecht. */
-  .offer-intro {
-    flex: 1;
+  /* ---------- Licht vlak met de doorlopende diagonaal ---------- */
+  /* De lijn wordt vanaf de bovenkant gemeten, zodat hij niet verschuift
+     als er een blok bij Werk openklapt. */
+  .licht {
+    background: var(--vlak) linear-gradient(109.5deg, var(--papier) 0 85.625rem, var(--vlak) 85.625rem) no-repeat;
+  }
+
+  /* ---------- Ruis en signaal ---------- */
+  .ruis-sectie {
+    padding: 4rem 0 9.375rem;
+  }
+
+  .ruis {
+    display: flex;
+    flex-direction: column;
+    gap: 1.125rem;
+    max-width: 47.5rem;
+    color: var(--ruis);
+  }
+
+  .ruis p { transition: opacity 0.8s, filter 0.8s; }
+  .r1 { font-size: 1.375rem; }
+  .r2 { font-size: 1.125rem; margin-left: 8.75rem; }
+  .r3 { font-size: 1.5rem; margin-left: 2.5rem; }
+  .r4 { font-size: 1.0625rem; margin-left: 13.75rem; }
+  .r5 { font-size: 1.25rem; margin-left: 5.625rem; }
+
+  @keyframes vervaag {
+    from { opacity: 1; filter: blur(0); }
+    to { opacity: 0.14; filter: blur(3px); }
+  }
+
+  @supports (animation-timeline: view()) {
+    .ruis p {
+      animation: vervaag linear both;
+      animation-timeline: view();
+      animation-range: cover 35% cover 70%;
+    }
+  }
+
+  .ruis.vervaagd p {
+    opacity: 0.14;
+    filter: blur(3px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ruis p { animation: none; transition: none; }
+    .ruis.vervaagd p { opacity: 1; filter: none; }
+  }
+
+  .signaal {
+    position: relative;
+    margin-top: 6rem;
+    padding-left: 7.5rem;
+  }
+
+  .signaal :global(.signaal-wig) {
+    position: absolute;
+    left: 0;
+    top: 0.875rem;
+    width: 5.625rem;
+  }
+
+  .signaal-zin {
+    max-width: 52rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(2.25rem, 4.6vw, 4rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+  }
+
+  .signaal-naam {
+    margin-top: 1.75rem;
+    font-size: 1.0625rem;
+    color: var(--inkt-2);
+  }
+
+  /* ---------- Reviewster ---------- */
+  .ster-houder {
+    display: flex;
+    justify-content: center;
+    margin: -4.375rem 0 -3.75rem;
+  }
+
+  .ster {
+    position: relative;
+    display: block;
+    width: 11.875rem;
+    height: 11.875rem;
+    transform: rotate(-10deg);
+    transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  .ster:hover,
+  .ster:focus-visible {
+    transform: rotate(8deg) scale(1.08);
+  }
+
+  .ster svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--wigrood);
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+  }
+
+  .ster span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2.375rem;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.5625rem;
+    line-height: 1.05;
+    color: var(--papier);
+  }
+
+  /* ---------- Werk ---------- */
+  .werk {
+    padding: 2.5rem 0 9.375rem;
+  }
+
+  .werk .label {
+    margin-bottom: 1.75rem;
+  }
+
+  .case {
+    border-top: 1px solid var(--haarlijn);
+  }
+
+  .slotlijn {
+    border-top: 1px solid var(--haarlijn);
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 1.125rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .row::-webkit-details-marker { display: none; }
+
+  .nm {
+    font-family: var(--font-merk);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  /* Bij hover wisselt de naam van de woordmerkletter naar de schreefletter. */
+  .row:hover .nm,
+  .row:focus-visible .nm {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .rechts {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .meta {
     font-size: 1rem;
-    color: var(--text-secondary);
+    color: var(--inkt-2);
+  }
+
+  .plus {
+    display: inline-block;
+    font-size: 2.5rem;
+    line-height: 1;
+    font-weight: 300;
+    transition: transform 0.3s;
+  }
+
+  .case[open] .plus {
+    transform: rotate(45deg);
+  }
+
+  .case-inhoud {
+    display: flex;
+    gap: 3.5rem;
+    padding: 0.5rem 0 3rem;
+  }
+
+  .case-inhoud :global(.case-beeld) {
+    flex: 0 1 30rem;
+    min-width: 0;
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    align-self: flex-start;
+  }
+
+  .case-tekst {
+    flex: 1 1 28.75rem;
+    min-width: 0;
+    font-size: 1.1875rem;
     line-height: 1.65;
+    color: var(--inkt-2);
+  }
+
+  .case-tekst p + p { margin-top: 1.125rem; }
+  .case-tekst strong { color: var(--inkt); font-weight: 600; }
+  .case-tekst :global(a) {
+    color: var(--inkt);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .case-tekst .res-kop { margin-bottom: 0.375rem; }
+  .case-tekst ul {
+    padding-left: 1.375rem;
+    color: var(--inkt);
+    font-weight: 600;
+  }
+  .case-tekst li { margin: 0.25rem 0; }
+
+  /* ---------- Ik over mij ---------- */
+  .over {
+    background: var(--inkt);
+    color: var(--papier);
+    padding: 7.5rem 0;
+  }
+
+  .cols {
+    display: flex;
+    gap: 5rem;
+    align-items: flex-start;
+  }
+
+  .over-links {
+    flex: 1 1 30rem;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .over-links .label {
     margin-bottom: 1.5rem;
   }
 
-  /* De rijen van de drie kaarten delen één raster, zodat de prijzen op
-     één lijn staan, hoe lang de inleidingen ook zijn. */
-  @supports (grid-template-rows: subgrid) {
-    .offer-card {
-      display: grid;
-      grid-template-rows: subgrid;
-      grid-row: span 2;
-      row-gap: 0;
-    }
+  .echo-kop {
+    font-size: clamp(2.5rem, 4.6vw, 4.125rem);
+    line-height: 1.04;
   }
 
-  .offer-footer {
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 0.15rem;
+  .echo {
+    position: relative;
+    margin: 2.5rem 0 0 14.375rem;
+    width: 13.75rem;
   }
 
-  .price-note {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-  }
-
-  .price {
-    font-family: var(--font-heading);
-    font-size: 1.05rem;
-    font-weight: 400;
-  }
-
-  /* Waarom */
-  /* Over Joost: donker vlak, alle tekst in papier. Geen rood op dit vlak
-     (te weinig contrast), dus ook het label wordt licht. */
-  .section-why {
-    padding: 4rem 0;
-    background: var(--vlak-donker);
-    color: var(--papier);
-  }
-
-  .section-why .label,
-  .section-why h2 {
-    color: var(--papier);
-  }
-
-  .why-inner {
-    display: grid;
-    grid-template-columns: 440px 1fr;
-    gap: 4rem;
-    align-items: start;
-  }
-
-  .why-image img {
-    width: 100%;
-    height: auto;
+  .echo-link {
     display: block;
+    padding: 0.75rem 0.75rem 0;
+    background: var(--wit);
+    color: var(--inkt);
+    transform: rotate(-14deg);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.35s;
   }
 
-  .why-text h2 {
-    font-size: clamp(2.25rem, 3.2vw, 2.75rem);
-    margin-bottom: 1.25rem;
+  .echo-link:hover,
+  .echo-link:focus-visible {
+    transform: rotate(-6deg) translateY(-14px) scale(1.04);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 4px 10px rgba(0, 0, 0, 0.35);
   }
 
-  .why-text p {
-    font-size: 0.95rem;
+  .spotify {
+    display: flex;
+    height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .spotify svg {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+
+  /* Het handgeschreven briefje staat los van de foto: het beweegt niet mee bij hover. */
+  .notitie {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-14deg);
+    pointer-events: none;
+  }
+
+  .notitie-inhoud {
+    position: absolute;
+    right: 100%;
+    bottom: 0.375rem;
+    margin-right: 0.625rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    white-space: nowrap;
     color: var(--papier);
-    line-height: 1.7;
-    margin-bottom: 1rem;
   }
 
-  .social-link {
+  .notitie-tekst {
+    display: block;
+    margin-right: 2.125rem;
+    font-family: 'Reenie Beanie', cursive;
+    font-size: 2.375rem;
+    line-height: 0.95;
+    text-align: right;
+  }
+
+  .notitie svg {
+    width: 4.375rem;
+    height: 2.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .over-rechts {
+    flex: 1 1 32.5rem;
+    min-width: 0;
+    padding-top: 2.875rem;
+  }
+
+  .over-rechts p {
+    font-size: 1.25rem;
+    line-height: 1.65;
+    color: var(--haarlijn);
+  }
+
+  .over-rechts p + p { margin-top: 1.5rem; }
+
+  .over-rechts :global(a:not(.li-link)) {
+    color: var(--papier);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .li-link {
     display: inline-flex;
-    margin-top: 0.75rem;
+    margin-top: 2rem;
     color: var(--papier);
-    opacity: 0.75;
-    transition: opacity 0.15s;
+    transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
   }
 
-  .social-link:hover,
-  .social-link:focus-visible {
-    opacity: 1;
+  .li-link:hover,
+  .li-link:focus-visible {
+    transform: rotate(-8deg) translateY(-6px) scale(1.12);
   }
 
-  /* Reviews */
-  .section-reviews {
-    padding: 4rem 0;
-    background: var(--color-3);
+  .li-link svg {
+    width: 3rem;
+    height: 3rem;
+    fill: currentColor;
   }
 
-  /* "Voor" boven de quotes en "Na" boven de reviews zijn een paar:
-     dezelfde gecentreerde kop met rode lijn. */
-  .section-problem .section-header,
-  .section-reviews .section-header {
-    text-align: center;
+  /* ---------- Logo's ---------- */
+  .logos {
+    background: var(--inkt);
+    color: var(--papier);
+    padding-bottom: 8.125rem;
   }
 
+  .label.lijn {
+    padding-top: 3.5rem;
+    margin-bottom: 2.5rem;
+    border-top: 1px solid var(--vlak-donker);
+  }
 
-  .reviews-grid {
+  .logo-raster {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(13.75rem, 1fr));
+    gap: 3.5rem 2.5rem;
   }
 
-  .review {
+  .logo-item {
     display: flex;
     flex-direction: column;
-    padding: 2rem;
-    background: #FFFFFF;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
+    align-items: center;
+    gap: 1.375rem;
   }
 
-  .review blockquote {
-    flex: 1;
-  }
-
-  /* Zelfde teken als in de quote-slider, een maat kleiner. */
-  .review :global(.review-open) {
-    width: 2.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .review blockquote p {
-    font-family: var(--font-heading);
-    font-style: italic;
-    font-size: 1.35rem;
-    line-height: 1.4;
-    color: var(--text);
-  }
-
-  .review figcaption {
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
+  .logo-vak {
+    height: 5.25rem;
     display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
+    align-items: center;
+    justify-content: center;
   }
 
-  .review-name {
-    font-family: var(--font-heading);
-    font-size: 1.05rem;
+  .logo-vak :global(img) {
+    max-width: 100%;
+    height: auto;
   }
 
-  .review-company {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
+  .logo-vak :global(img[style*='height']) {
+    width: auto;
   }
 
-  .reviews-more {
+  .hand {
+    font-family: 'Reenie Beanie', cursive;
+    font-size: 2rem;
+    line-height: 1;
     text-align: center;
-    margin-top: 2.5rem;
+    transform: rotate(-4deg);
   }
 
-  .reviews-more .btn-ghost {
-    display: inline-block;
+  /* ---------- Telefoon ---------- */
+  @media (min-width: 761px) and (max-width: 1199px) {
+    .zwever { right: 2.75rem; top: -7.5rem; width: 15rem; padding: 0.875rem 0.875rem 0; }
+    .pol-tekst { height: 3.75rem; line-height: 3.5rem; font-size: 2.25rem; }
+    .ruis-sectie { padding-top: 15rem; }
+    .ster-houder { margin: 1.5rem 0 -2rem; }
   }
 
-  /* Responsive */
-  @media (max-width: 900px) {
-    .why-inner {
-      grid-template-columns: 1fr;
-      gap: 3rem;
+  @media (max-width: 760px) {
+    .cols { flex-direction: column; }
+    .meta { display: none; }
+
+    .zwever {
+      width: 13.125rem;
+      right: auto;
+      left: 50%;
+      margin-left: -6.5625rem;
+      top: -5rem;
     }
 
-    /* Hoort bij de rest: op een tablet in portret bleef de tekstkolom
-       anders naast een foto van 500px staan en werd hij onleesbaar smal. */
-    .hero-inner {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
+    .pol-tekst {
+      font-size: 1.875rem;
+      height: 3.375rem;
+      line-height: 3.125rem;
     }
 
-    .offer-grid,
-    .reviews-grid {
-      grid-template-columns: 1fr;
-    }
+    .ruis-sectie { padding: 16rem 0 4rem; }
+    .werk { padding-bottom: 5rem; }
+    .logo-raster { gap: 2.5rem; }
+    .ruis p { margin-left: 0; }
 
-    /* Onder elkaar heeft de kop die over de rand hangt meer lucht nodig. */
-    .offer-grid {
-      row-gap: 3.5rem;
-    }
-  }
+    .signaal { padding-left: 3.5rem; }
+    .signaal-zin { font-size: 1.75rem; hyphens: auto; }
+    .signaal :global(.signaal-wig) { width: 2.75rem; }
+    .ster-houder { margin: 2.5rem 0 0; }
 
-  @media (max-width: 768px) {
-    .hero-image img {
+    .case-inhoud { flex-direction: column; gap: 1.5rem; }
+    .case-tekst,
+    .case-inhoud :global(.case-beeld),
+    .over-links,
+    .over-rechts { flex: none; }
+    .case-inhoud :global(.case-beeld) { max-width: none; }
+
+    .over-links { width: 100%; }
+    .echo {
+      order: 1;
       width: 100%;
-      height: auto;
+      margin: 0 0 2.25rem;
     }
-  }
-
-  @media (max-width: 640px) {
-    .hero {
-      padding: 3rem 0 2.5rem;
-    }
-
-    .section-problem,
-    .section-offer,
-    .section-why,
-    .section-reviews {
-      padding: 3rem 0;
-    }
-
-    /* Op een telefoon lezen de maten van een groot scherm te klein.
-       De koppen schalen al mee; de lopende tekst niet, dus die hier. */
-    .section-intro,
-    .why-text p {
-      font-size: 1.05rem;
-    }
-
-    /* Onder elkaar gezet oogt het icoon links verloren; in het midden
-       sluit het het blok af. Breedte op de inhoud, anders wordt de hele
-       regel klikbaar. */
-    .social-link {
-      display: flex;
-      width: max-content;
-      margin: 1.25rem auto 0;
-    }
-
-    .offer-intro,
-    .btn-primary,
-    .btn-ghost {
-      font-size: 1rem;
-    }
+    .echo-kop { order: 2; }
+    .echo-link,
+    .echo-link:hover { transform: none; }
+    .notitie { display: none; }
   }
 </style>
-
-<script>
-  const track = document.querySelector<HTMLElement>('.quote-track');
-  const dots = document.querySelectorAll<HTMLButtonElement>('.quote-dot');
-  const total = dots.length;
-  let current = 0;
-  let timer: ReturnType<typeof setInterval>;
-
-  function goTo(index: number) {
-    current = index;
-    track!.style.transform = `translateX(-${current * 100}%)`;
-    dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
-  }
-
-  function startTimer() {
-    timer = setInterval(() => goTo((current + 1) % total), 4000);
-  }
-
-  dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => {
-      clearInterval(timer);
-      goTo(i);
-      startTimer();
-    });
-  });
-
-  startTimer();
-</script>

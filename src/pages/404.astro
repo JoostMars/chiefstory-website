@@ -7,7 +7,7 @@ import { getEntry } from 'astro:content';
 // De copy van deze pagina staat hier en niet in home.md: dat bestand heeft
 // een vast schema voor de homepage. Dit is een systeempagina, geen verhaal.
 const page = await getEntry('pages', 'home');
-const { contact } = page!.data;
+const { contact, over } = page!.data;
 ---
 
 <BaseLayout title="Pagina niet gevonden" description="Deze pagina bestaat niet (meer).">
@@ -27,7 +27,7 @@ const { contact } = page!.data;
     </section>
   </main>
 
-  <Footer email={contact.email} />
+  <Footer contact={contact} linkedin={over.linkedin} />
 </BaseLayout>
 
 <style>
