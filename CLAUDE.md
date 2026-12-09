@@ -61,6 +61,10 @@ public/
   favicon.*
 ```
 
+## Cv
+
+De bron van `public/joost-marsman-cv.pdf` staat in `cv/`: `cv.html` (opmaak, A4, max. twee pagina's), `cv-tekst.md` (Joosts tekst), fonts en de polaroidfoto. Na een wijziging: `python3 cv/maak-pdf.py` (Playwright/Chromium), dan pdf en bron samen committen. Vacaturespecifieke versie: `<body class="rol">` en het blok "Voor deze rol" invullen; dat vervangt de twee openingszinnen van het profiel, zodat het cv twee pagina's blijft. Tekst niet wijzigen zonder Joost.
+
 ## Content bewerken
 
 Alle tekst staat in de **YAML-frontmatter** van `src/content/pages/home.md` — niet in de markdown-body, die is leeg. Bovenaan staat een commentaarblok met bewerkinstructies voor Joost. **Dat blok moet blijven staan.**

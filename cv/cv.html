@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Joost Marsman · cv</title>
+<meta name="author" content="Joost Marsman">
+<meta name="description" content="Cv van Joost Marsman, merkstrateeg en creative director">
+<!--
+  CV — bron voor /joost-marsman-cv.pdf
+  Maken: python3 cv/maak-pdf.py  →  public/joost-marsman-cv.pdf
+
+  MODULAIR: één schakelaar
+  - Algemene versie: <body> zonder class. Het blok "Voor deze rol" staat uit.
+  - Vacaturespecifieke versie: <body class="rol">, en vul functietitel en
+    tekst in bij "Voor deze rol" (twee tot vier zinnen, ±50 woorden).
+    Het rolprofiel neemt dan de plek in van de twee grote openingszinnen van
+    het profiel; de rest van het profiel en het hele document blijven staan.
+    Zo blijft het cv twee pagina's zonder dat er iets opnieuw ontworpen hoeft.
+  - Werkervaring breekt alleen tussen functies, nooit midden in één.
+  - Copy is van Joost; wijzig niets zonder overleg.
+-->
+<style>
+  @font-face { font-family: "DM Serif Display"; src: url("../brand/fonts/DMSerifDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "DM Serif Display"; src: url("../brand/fonts/DMSerifDisplay-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+  /* DM Sans als vaste snedes (gemaakt uit brand/fonts/DMSans-Variable.woff2): een variabele letter wordt in de pdf een Type 3-font */
+  @font-face { font-family: "DM Sans"; src: url("fonts/DMSans-400.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/DMSans-500.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "DM Sans"; src: url("fonts/DMSans-600.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Reenie Beanie"; src: url("fonts/ReenieBeanie.woff2") format("woff2"); }
+  @font-face { font-family: "Inter Tight"; src: url("../brand/fonts/InterTight-SemiBold.woff2") format("woff2"); font-weight: 600; }
+
+  :root {
+    --inkt: #1E1E1C;
+    --inkt-2: #56544F;
+    --ruis: #6B6963;
+    --haarlijn: #D5D3CD;
+    --vlak: #F0EFEB;
+    --rood: #C8401E;
+    --serif: "DM Serif Display", Georgia, serif;
+    --sans: "DM Sans", Helvetica, Arial, sans-serif;
+    --merk: "Inter Tight", "DM Sans", sans-serif;
+    /* Raster: labelkolom links, inhoud rechts */
+    --links: 20mm;
+    --rechts: 18mm;
+    --label: 30mm;
+    --goot: 7mm;
+  }
+
+  @page { size: A4; margin: 13mm 0 14mm; }
+  @page :first { margin-top: 0; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  /* Variant: rolprofiel aan, openingszinnen uit */
+  body:not(.rol) .rolprofiel { display: none; }
+  body.rol .profiel .intro { display: none; }
+  body.rol .profiel .rest { margin-top: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: var(--sans);
+    font-size: 9pt;
+    line-height: 1.48;
+    color: var(--inkt-2);
+    background: #fff;
+    font-synthesis-weight: none;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Op scherm: een A4-vel op een grijze tafel */
+  @media screen {
+    body { background: #e9e8e4; padding: 10mm 0; }
+    .vel { width: 210mm; margin: 0 auto; background: #fff; box-shadow: 0 1px 12px rgba(0,0,0,.08); padding-bottom: 20mm; }
+  }
+
+  /* ---------- Rij: label links, inhoud rechts ---------- */
+  .rij {
+    display: grid;
+    grid-template-columns: var(--label) 1fr;
+    column-gap: var(--goot);
+    padding: 0 var(--rechts) 0 var(--links);
+  }
+  .label {
+    font-family: var(--sans);
+    font-size: 7.25pt;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--rood);
+    padding-top: 0.35em;
+  }
+  section { margin-top: 6.5mm; }
+
+  /* ---------- Kop ---------- */
+  .kop {
+    position: relative;
+    padding-top: 12mm;
+    padding-bottom: 6mm;
+    border-bottom: 0.5pt solid var(--haarlijn);
+    margin: 0 var(--rechts) 0 var(--links);
+    display: grid;
+    grid-template-columns: var(--label) 1fr;
+    column-gap: var(--goot);
+  }
+  .kop .afzender { grid-column: 1; padding-top: 3.1mm; }
+  .kop .naamblok { grid-column: 2; }
+
+  /* Polaroid: dezelfde als in de hero van de site, zelfde hoek (14°) */
+  .polaroid {
+    position: absolute;
+    right: 1mm;
+    top: 3mm;
+    width: 42mm;
+    padding: 2.4mm 2.4mm 0;
+    background: #fff;
+    color: var(--inkt);
+    transform: rotate(14deg);
+    box-shadow: 0 2.5mm 6mm rgba(0,0,0,.22), 0 .3mm 1mm rgba(0,0,0,.16);
+  }
+  .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; filter: contrast(1.1); }
+  .polaroid span {
+    display: block;
+    height: 10mm;
+    line-height: 9.2mm;
+    text-align: center;
+    font-family: "Reenie Beanie", cursive;
+    font-size: 18pt;
+    transform: rotate(-3deg);
+    white-space: nowrap;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 38pt;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    color: var(--inkt);
+  }
+  .functie {
+    margin-top: 3mm;
+    font-family: var(--serif);
+    font-size: 15pt;
+    line-height: 1.2;
+    color: var(--inkt);
+  }
+  .disciplines {
+    margin-top: 2mm;
+    font-size: 9.25pt;
+    color: var(--inkt-2);
+    letter-spacing: 0.01em;
+  }
+  .contact {
+    margin-top: 4mm;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 5mm;
+    font-size: 8.75pt;
+    font-weight: 500;
+    color: var(--inkt);
+  }
+  .contact .streep { display: none; }
+
+  /* Lockup H1: teken vóór het woordmerk, bovenaan gelijk met de C */
+  .lockup { display: inline-flex; align-items: flex-start; gap: 0.22em; white-space: nowrap; line-height: 1; font-size: 9.5pt; }
+  .lockup svg { width: calc(0.73em * 76 / 58); margin-top: 0.15em; fill: var(--rood); }
+  .lockup span { font-family: var(--merk); font-weight: 600; letter-spacing: -0.02em; color: var(--inkt); }
+
+  /* ---------- Rolprofiel (optioneel, vacaturespecifiek) ---------- */
+  .rolprofiel .rol {
+    font-family: var(--serif);
+    font-size: 13pt;
+    line-height: 1.25;
+    color: var(--inkt);
+    margin-bottom: 2mm;
+  }
+  .rolprofiel .tekst {
+    border-left: 1.5pt solid var(--inkt);
+    padding-left: 5mm;
+  }
+  .rolprofiel p { font-size: 10pt; color: var(--inkt); }
+  .rolprofiel p + p { margin-top: 2mm; }
+
+  /* ---------- Profiel ---------- */
+  .profiel .intro {
+    font-family: var(--serif);
+    font-size: 12pt;
+    line-height: 1.34;
+    color: var(--inkt);
+    letter-spacing: -0.003em;
+  }
+  .profiel .intro + .intro { margin-top: 2mm; }
+  .profiel .rest { margin-top: 3.5mm; }
+  .profiel .rest p + p { margin-top: 2.5mm; }
+
+  /* ---------- Expertise ---------- */
+  .domeinen { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 7mm; }
+  .domein h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 13pt;
+    line-height: 1.2;
+    color: var(--inkt);
+    padding-bottom: 1.8mm;
+    margin-bottom: 1.8mm;
+    border-bottom: 0.5pt solid var(--haarlijn);
+  }
+  .domein ul { list-style: none; }
+  .domein li { line-height: 1.5; }
+
+  /* ---------- Werkervaring ---------- */
+  .functies { list-style: none; }
+  .functie-item {
+    orphans: 3; widows: 3;
+    display: grid;
+    grid-template-columns: 1fr 24mm;
+    column-gap: 6mm;
+    padding: 2.2mm 0 2.4mm;
+    border-top: 0.5pt solid var(--haarlijn);
+    break-inside: avoid;
+  }
+  .functie-item:first-child { border-top: 0; padding-top: 0; }
+  .functie-item h3 { font-weight: 400; line-height: 1.25; }
+  .org {
+    font-family: var(--serif);
+    font-size: 12.5pt;
+    color: var(--inkt);
+  }
+  .scheider { display: none; }
+  .rolnaam {
+    font-family: var(--sans);
+    font-size: 9pt;
+    font-weight: 500;
+    color: var(--inkt);
+    margin-left: 2.2mm;
+  }
+  .periode {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+    font-size: 8.5pt;
+    color: var(--ruis);
+    padding-top: 1.2mm;
+    white-space: nowrap;
+  }
+  .functie-item .omschrijving { grid-column: 1 / -1; margin-top: 1mm; }
+  .functie-item .omschrijving p + p { margin-top: 1.6mm; }
+
+  /* ---------- AI & creatieve innovatie ---------- */
+  .ai .intro {
+    font-family: var(--serif);
+    font-size: 11pt;
+    line-height: 1.34;
+    color: var(--inkt);
+  }
+  .ai ul { list-style: none; margin-top: 3mm; counter-reset: ai; }
+  .ai li {
+    counter-increment: ai;
+    display: grid;
+    grid-template-columns: 7mm 1fr;
+    padding: 1mm 0;
+    border-top: 0.5pt solid var(--haarlijn);
+  }
+  .ai li:last-child { border-bottom: 0.5pt solid var(--haarlijn); }
+  .ai li::before {
+    content: counter(ai, decimal-leading-zero);
+    font-size: 7.5pt;
+    color: var(--ruis);
+    padding-top: 0.25em;
+  }
+  .ai em { font-family: var(--serif); font-style: italic; font-size: 1.12em; color: var(--inkt); }
+
+  /* ---------- Opleiding & overig ---------- */
+  .opleidingen { list-style: none; }
+  .opleidingen li {
+    display: grid;
+    grid-template-columns: 1fr 24mm;
+    column-gap: 6mm;
+    padding: 1.1mm 0;
+    border-top: 0.5pt solid var(--haarlijn);
+  }
+  .opleidingen li:first-child { border-top: 0; padding-top: 0; }
+  .opleidingen .school { color: var(--inkt); font-weight: 500; }
+  .opleidingen .periode { padding-top: 0; }
+  .opleidingen .diploma { color: var(--ruis); }
+
+  .overig { margin-top: 5mm; }
+  .overig p { color: var(--inkt-2); }
+
+  .slot { break-inside: avoid; }
+  .heel { white-space: nowrap; }
+  .opleidingen li { align-items: baseline; }
+  h2.label { font-weight: 600; }
+
+</style>
+</head>
+<body>
+<div class="vel">
+
+  <header class="kop">
+    <div class="afzender"><span class="lockup" aria-label="Chief Story"><svg viewBox="0 0 76 58" aria-hidden="true"><path d="M10 6 Q10 0 16 0 L32 0 Q38 0 38 6 L7 58 L0 58 Z"/><path d="M10 6 Q10 0 16 0 L32 0 Q38 0 38 6 L7 58 L0 58 Z" transform="translate(38 0)"/></svg><span>Chief Story</span></span></div>
+    <figure class="polaroid" aria-hidden="true"><img src="joost-polaroid.jpg" alt=""><span>Hello there</span></figure>
+    <div class="naamblok">
+      <h1>Joost Marsman</h1>
+      <p class="functie">Merkstrateeg &amp; creative director</p>
+      <p class="disciplines">Strategie · Copy · Creatie · Eindredactie · AI</p>
+      <p class="contact">
+        <a href="mailto:joostmarsman@me.com">joostmarsman@me.com</a><span class="streep"> | </span>
+        <a href="https://www.chiefstory.nl">chiefstory.nl</a><span class="streep"> | </span>
+        <a href="https://www.linkedin.com/in/joost-marsman-4684b1">LinkedIn</a>
+      </p>
+    </div>
+  </header>
+
+  <!-- Vacaturespecifiek profiel: alleen zichtbaar met <body class="rol"> -->
+  <section class="rij rolprofiel">
+    <h2 class="label">Voor deze rol</h2>
+    <div>
+      <p class="rol">[Functietitel] bij [organisatie]</p>
+      <div class="tekst">
+        <p>[Kort profiel, twee tot vier zinnen.]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rij profiel">
+    <h2 class="label">Profiel</h2>
+    <div>
+      <p class="intro">Mijn liefde voor taal begon met het schrijven van liedjes. De liefde voor het reclamevak kreeg ik met de paplepel ingegoten: mijn ouders hadden een reclamebureau in Zwolle.</p>
+      <p class="intro">Ik wilde al jong dingen maken die mensen raken. Daar ben ik rond mijn zestiende mee begonnen en nooit meer mee gestopt.</p>
+      <div class="rest">
+        <p>Inmiddels heb ik ruim 25 jaar ervaring in strategie, creatie en communicatie. Ik werkte aan bureau- en klantzijde, bouwde een maatschappelijk mediaplatform en richtte een eigen creatief bureau op. Sinds 2022 verdiep ik me intensief in de gevolgen én kansen van AI voor mijn vak.</p>
+        <p>Mijn kracht is dat ik strategisch denkvermogen combineer met creatief uitvoeringsvermogen. Ik breng ingewikkelde zaken terug tot de kern en vertaal ze naar communicatie die werkt.</p>
+        <p>Ik ben nieuwsgierig, ondernemend en autodidact. Ik werk graag samen met mensen die vanuit andere disciplines naar dezelfde vraagstukken kijken. Het liefst op een plek waar ik niet alleen invloed heb op de koers, maar ook kan bijdragen aan het tastbare resultaat.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rij expertise">
+    <h2 class="label">Expertise</h2>
+    <div class="domeinen">
+      <div class="domein">
+        <h3>Strategie</h3>
+        <ul><li>Merkstrategie</li><li>Identiteit &amp; positionering</li><li>Communicatiestrategie</li></ul>
+      </div>
+      <div class="domein">
+        <h3>Creatie</h3>
+        <ul><li>Creative direction</li><li>Conceptontwikkeling</li><li>Copywriting &amp; storytelling</li></ul>
+      </div>
+      <div class="domein">
+        <h3>Innovatie</h3>
+        <ul><li>AI-integratie</li><li>AI-adoptie</li><li>AI &amp; content</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="rij werk">
+    <h2 class="label">Werkervaring</h2>
+    <ol class="functies">
+      <li class="functie-item">
+        <h3><span class="org">Chief Story</span><span class="scheider"> | </span><span class="rolnaam">Merkstrateeg &amp; creative director</span></h3>
+        <p class="periode">2021 – heden</p>
+        <div class="omschrijving">
+          <p>Zelfstandig strategisch en creatief adviseur voor bedrijven en organisaties, van startups tot multinationals. Van identiteit en positionering tot merkverhaal, creatieve concepten en contentcreatie. Daarnaast ontwikkel ik AI-gedreven systemen waarmee organisaties hun verhaal slimmer en consistenter kunnen uitdragen.</p>
+          <p>Opdrachtgevers onder andere: Barentsz Ontdekkingshuizen, KRAGD Notarissen, Ecclesia Risk &amp; Benefits en SAAM Restaurant.</p>
+        </div>
+      </li>
+      <li class="functie-item">
+        <h3><span class="org">Radicle</span><span class="scheider"> | </span><span class="rolnaam">Co-founder</span></h3>
+        <p class="periode">2026 – heden</p>
+        <div class="omschrijving">
+          <p>Medeoprichter van een AI-studio. Onderzoek naar de impact van AI op werk en ontwikkeling van praktische toepassingen waarmee professionals en organisaties AI kunnen integreren in hun dagelijkse werk.</p>
+        </div>
+      </li>
+      <li class="functie-item">
+        <h3><span class="org">Soul Kitchen</span><span class="scheider"> | </span><span class="rolnaam">Creative director &amp; co-founder</span></h3>
+        <p class="periode">2019 – 2024</p>
+        <div class="omschrijving">
+          <p>Medeoprichter van een bureau voor merkstrategie, creatie en online marketing. Verantwoordelijk voor de creatieve directie, bureaustrategie, acquisitie en sales. Het bureau groeide naar zes medewerkers.</p>
+        </div>
+      </li>
+      <li class="functie-item">
+        <h3><span class="org">MaatschapWij</span><span class="scheider"> | </span><span class="rolnaam">Hoofdredacteur &amp; creative director</span></h3>
+        <p class="periode">2016 – 2022</p>
+        <div class="omschrijving">
+          <p>Met een multidisciplinair team van zes tot acht professionals MaatschapWij vanaf de grond opgebouwd: een onafhankelijk inspiratieplatform voor een groen, gezond en verbonden Nederland.</p>
+          <p>Verantwoordelijk voor de redactionele koers, creatieve strategie, contentmarketing, communitybuilding en aansturing van het team. Het platform groeide naar 110.000 bezoekers per jaar, 62.000 volgers op social media en 10.000 donerende abonnees. MaatschapWij bestaat nog altijd.</p>
+        </div>
+      </li>
+      <li class="functie-item">
+        <h3><span class="org">Vereniging Eigen Huis</span><span class="scheider"> | </span><span class="rolnaam">Senior copywriter &amp; brandmanager</span></h3>
+        <p class="periode">2010 – 2016</p>
+        <div class="omschrijving">
+          <p>Verantwoordelijk voor corporate ledencommunicatie en copy voor ledenwervingscampagnes. Creatieve directie vanuit de organisatie bij de positionering van het merk en de ontwikkeling van tv-commercials. Bedenker van de nog altijd gebruikte <span class="heel">pay-off</span> ‘Sta sterker’.</p>
+        </div>
+      </li>
+      <li class="functie-item">
+        <h3><span class="org">Zelfstandig copywriter &amp; zanger van IOS</span></h3>
+        <p class="periode">2004 – 2010</p>
+        <div class="omschrijving">
+          <p>Freelance copywriter en conceptontwikkelaar, naast de muzikale heropleving van mijn band IOS.</p>
+        </div>
+      </li>
+      <li class="functie-item">
+        <h3><span class="org">La Compagnie</span><span class="scheider"> | </span><span class="rolnaam">Copywriter</span></h3>
+        <p class="periode">2001 – 2004</p>
+        <div class="omschrijving">
+          <p>Conceptontwikkeling en copywriting bij een reclamebureau in Groningen. Hier leerde ik het vak van copywriter.</p>
+        </div>
+      </li>
+      <li class="functie-item">
+        <h3><span class="org">WPT Teksten</span><span class="scheider"> | </span><span class="rolnaam">Redacteur &amp; schrijver</span></h3>
+        <p class="periode">1999 – 2001</p>
+        <div class="omschrijving">
+          <p>Redactie en tekstproductie. Hier leerde ik hoe je gortdroge persberichten ombouwt tot onweerstaanbare copy.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="rij ai slot">
+    <h2 class="label">AI &amp; creatieve innovatie</h2>
+    <div>
+      <p class="intro">Sinds de introductie van ChatGPT in november 2022 onderzoek ik de mogelijkheden en beperkingen van AI voor het creatieve vak. Niet alleen in theorie, maar vooral door zelf te spelen en te bouwen.</p>
+      <ul>
+        <li><span>Implementatie van brand guides als AI-skills.</span></li>
+        <li><span>Ontwikkeling van <em>Phrontis</em>, een visual identity-agent die merkwaarden vertaalt naar logo's en huisstijlen.</span></li>
+        <li><span>Ontwikkeling van tone-of-voice skills en plugins voor merkconsistente communicatie.</span></li>
+        <li><span>Medeontwikkeling van een AI-gedreven contentmanagementdashboard.</span></li>
+        <li><span>Essays in Adformatie over AI, creativiteit en de toekomst van werk.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rij opleiding slot">
+    <h2 class="label">Opleiding</h2>
+    <ul class="opleidingen">
+      <li><span class="school">Kunstacademie Minerva, Groningen</span><span class="periode">1995 – 1998</span></li>
+      <li><span class="school">Spaans, Rijksuniversiteit Groningen</span><span class="periode">1994 – 1995</span></li>
+      <li><span><span class="school">Athenaeum, Thorbecke Scholengemeenschap, Zwolle</span> <span class="diploma">· Diploma</span></span><span class="periode">1987 – 1994</span></li>
+    </ul>
+  </section>
+
+  <section class="rij overig slot">
+    <h2 class="label">Overig</h2>
+    <p>Zanger en songwriter van de Nederlandse popband IOS (IsOokSchitterend).</p>
+  </section>
+
+
+</div>
+</body>
+</html>
