@@ -3,7 +3,7 @@
 // Kleur via `color` op de ouder of de class; standaard wigrood.
 interface Props { class?: string; label?: string }
 const { class: cls, label } = Astro.props;
-const d = 'M10 6 Q10 0 16 0 L32 0 Q38 0 38 6 L7 58 L0 58 Z';
+const d = 'M17.154 0.000 L31.015 0.000 Q41.577 0.000 36.168 9.072 L7.512 57.141 Q7.000 58.000 6.000 58.000 L1.000 58.000 Q0.000 58.000 0.189 57.018 L10.021 5.892 Q11.154 0.000 17.154 0.000Z';
 ---
 <svg class:list={['wig', cls]} viewBox="0 0 76 58" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
   <path d={d} /><path d={d} transform="translate(38 0)" />

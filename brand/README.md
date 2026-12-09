@@ -49,7 +49,7 @@ Een citaat staat in DM Serif Display Italic (`citaat`). De tekst lijnt uit op de
 
 ## Logo
 
-Het teken: twee schuine wiggen met een platte top, zacht afgeronde hoeken en een licht afgeknotte punt. Een aanhalingsteken zonder bolletje. Het woordmerk: "Chief Story" in Inter Tight 600, letterspatiëring −0,02em. Het contrast met de rest van de typografie is bewust: het woordmerk staat apart.
+Het teken: twee schuine wiggen met een platte top, zacht afgeronde hoeken en een licht afgeknotte punt. Sinds 9 december 2026 lopen de bovenhoeken vloeiend over in de schuine zijkanten (geen knik meer) en zijn de onderhoeken minimaal afgerond. Een aanhalingsteken zonder bolletje. Het woordmerk: "Chief Story" in Inter Tight 600, letterspatiëring −0,02em. Het contrast met de rest van de typografie is bewust: het woordmerk staat apart.
 
 **Chief Story staat altijd op één regel**, in het woordmerk, de lockups, titels en de cover van dit systeem. Nooit "Chief" en "Story" onder elkaar. Past het niet, dan wordt de naam kleiner, niet gebroken.
 
