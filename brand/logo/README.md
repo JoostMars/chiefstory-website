@@ -13,6 +13,7 @@
 - `chiefstory-teken-antraciet.svg` — het teken in inkt (#1E1E1C), voor zwart-wit drukwerk en op een rood vlak (sticker).
 - `chiefstory-teken-papier.svg` — alleen voor uitzonderingen waar rood technisch niet kan; niet als negatief gebruiken (het negatief is rood op antraciet).
 - `chiefstory-favicon.svg` — het teken met ruimte eromheen, voor 32 en 16 px.
+- `chiefstory-avatar.png` — 800 × 800 px, vierkant op antraciet, voor LinkedIn en andere profielfoto's (die snijden zelf rond uit).
 - `chiefstory-avatar.svg` — rood teken op een antraciet cirkel, 400 × 400.
 
 Het woordmerk komt nooit los voor: gebruik altijd een lockup. Op de site mag de lockup als live tekst in Inter Tight 600 (component Lockup); voor alles daarbuiten de bestanden hierboven.
