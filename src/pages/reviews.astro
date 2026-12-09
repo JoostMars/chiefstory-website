@@ -65,6 +65,19 @@ const { reviews, contact, over } = page!.data;
   <Footer contact={contact} linkedin={over.linkedin} />
 </BaseLayout>
 
+<script>
+  // Klapt een blok open terwijl het open blok erboven dichtklapt, dan schuift alles
+  // omhoog en valt het begin van de tekst boven het scherm. Spring dan terug naar
+  // de bovenkant van het geopende blok (onder de sticky header).
+  document.querySelectorAll('details[name="reviews"]').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (!d.open) return;
+      const kop = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
+      if (d.getBoundingClientRect().top < kop) d.scrollIntoView({ block: 'start' });
+    });
+  });
+</script>
+
 <style>
   .kop {
     position: relative;
