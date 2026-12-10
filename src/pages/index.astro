@@ -153,6 +153,30 @@ const ster = Array.from({ length: 32 }, (_, i) => {
 </BaseLayout>
 
 <script>
+  // Parallax: de ruiszinnen schuiven sneller omhoog dan de pagina, elk in een eigen
+  // tempo, en verdwijnen onder de onderrand van de zwarte hero. Het signaal beweegt
+  // gewoon mee. Uit bij 'beweging beperken'.
+  const zinnen = [...document.querySelectorAll<HTMLElement>('.ruis p')];
+  // Extra snelheid per zin, van boven naar beneden aflopend: de ruimte tussen de
+  // zinnen wordt zo alleen groter en ze schuiven nooit over elkaar heen.
+  const tempo = [0.55, 0.47, 0.39, 0.31, 0.23];
+  const rust = matchMedia('(prefers-reduced-motion: reduce)');
+  let gepland = false;
+  function zet() {
+    gepland = false;
+    const y = rust.matches ? 0 : Math.min(window.scrollY, window.innerHeight * 1.5);
+    zinnen.forEach((z, i) => {
+      z.style.transform = y ? `translate3d(0, ${(-y * tempo[i % tempo.length]).toFixed(1)}px, 0)` : '';
+    });
+  }
+  if (zinnen.length) {
+    addEventListener('scroll', () => { if (!gepland) { gepland = true; requestAnimationFrame(zet); } }, { passive: true });
+    rust.addEventListener('change', zet);
+    zet();
+  }
+</script>
+
+<script>
   // Browsers zonder scroll-gekoppelde animaties (Safari, Firefox) laten de ruis
   // vervagen zodra het signaal in beeld komt.
   if (!CSS.supports('animation-timeline: view()')) {
@@ -194,6 +218,7 @@ const ster = Array.from({ length: 32 }, (_, i) => {
   /* ---------- Hero ---------- */
   .hero {
     position: relative;
+    z-index: 2; /* boven de ruis: de zinnen schuiven eronder weg */
     overflow: hidden;
     background: var(--inkt);
     color: var(--papier);
@@ -302,7 +327,7 @@ const ster = Array.from({ length: 32 }, (_, i) => {
     color: var(--ruis);
   }
 
-  .ruis p { transition: opacity 0.8s, filter 0.8s; }
+  .ruis p { transition: opacity 0.8s, filter 0.8s; will-change: transform; }
   .r1 { font-size: 1.375rem; }
   .r2 { font-size: 1.125rem; margin-left: 8.75rem; }
   .r3 { font-size: 1.5rem; margin-left: 2.5rem; }
