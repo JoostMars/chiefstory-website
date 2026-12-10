@@ -75,7 +75,7 @@ Alle tekst staat in de **YAML-frontmatter** van `src/content/pages/home.md` — 
 | `hero` | Zwart: label, kop "Van ruis naar signaal?", drie regels lead, polaroid (`polaroid_image`, `polaroid_caption` in handschrift) |
 | `ruis` | Vijf klantzinnen die bij scrollen vervagen (`cursief: true` per zin mag), dan het signaal: Pauls citaat, naam, en de rode reviewster naar `/reviews` |
 | `werk` | "Werk waar ik trots op ben": accordeon (`<details name="werk">`, alles standaard dicht). Per item naam, tag, beeld (`werk/…`), ruis, signaal, rollen, optioneel resultaat |
-| `over` | Zwart: "Alles begint met een goed verhaal", twee alinea's, Spotify-polaroid met notitie, LinkedIn |
+| `over` | Zwart: "Een goed verhaal verdient een podium" (`\n` in de kop mag), twee alinea's, polaroid met podiumfoto (Spotify) en notitie, LinkedIn |
 | `logos` | "Ik werkte ook voor": witte logo's met de rol in handschrift (`\n` voor een regelafbreking) |
 | `contact` | Zwart contactblok in `Footer.astro`: kop, e-mail, cv-link, credits |
 | `reviews` | Alleen voor `/reviews`: kop, lead, en per opdrachtgever quote, `full`, logo (`logo_groot: true` voor een smal logo) |

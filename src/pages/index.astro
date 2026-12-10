@@ -100,7 +100,7 @@ const ster = Array.from({ length: 32 }, (_, i) => {
       <div class="wrap cols">
         <div class="over-links">
           <p class="label grijs">{over.label}</p>
-          <h2 class="echo-kop">{over.heading}</h2>
+          <h2 class="echo-kop" set:html={regels(over.heading)} />
           <div class="echo">
             <a href={over.spotify} target="_blank" rel="noopener" class="echo-link" aria-label="Liedjes die Joost Marsman voor anderen schreef, op Spotify">
               <Image src={beeld(over.polaroid_image)} alt="" width={440} widths={[220, 440]} sizes="220px" />
@@ -596,7 +596,7 @@ const ster = Array.from({ length: 32 }, (_, i) => {
 
   .echo {
     position: relative;
-    margin: 2.5rem 0 0 14.375rem;
+    margin: 4.5rem 0 0 14.375rem;
     width: 13.75rem;
   }
 
