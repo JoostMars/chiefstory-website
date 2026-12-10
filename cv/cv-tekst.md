@@ -16,7 +16,7 @@ Inmiddels heb ik ruim 25 jaar ervaring in strategie, creatie en communicatie. Ik
 
 Mijn kracht is dat ik strategisch denkvermogen combineer met creatief uitvoeringsvermogen. Ik breng ingewikkelde zaken terug tot de kern en vertaal ze naar communicatie die werkt.
 
-Ik ben nieuwsgierig, ondernemend en autodidact. Ik werk graag samen met mensen die vanuit andere disciplines naar dezelfde vraagstukken kijken. Het liefst op een plek waar ik niet alleen invloed heb op de koers, maar ook kan bijdragen aan het tastbare resultaat.
+Ik ben nieuwsgierig, ondernemend en autodidact. Ik werk graag samen met mensen die vanuit andere disciplines naar hetzelfde vraagstuk kijken. Het liefst op een plek waar ik niet alleen invloed heb op de koers, maar ook kan bijdragen aan het tastbare resultaat.
 
 ## Expertise
 
