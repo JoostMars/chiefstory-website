@@ -226,6 +226,9 @@
   .domein li { line-height: 1.5; }
 
   /* ---------- Uitgelicht (optioneel, vacaturespecifiek) ---------- */
+  /* Springt letterlijk uit: label erboven, de blokken over de volle breedte vanaf de linkermarge */
+  .uitgelicht .label { grid-column: 1 / -1; margin-bottom: 2mm; }
+  .uitgelicht .blokken { grid-column: 1 / -1; }
   .uitgelicht .blokken > div { padding: 2.2mm 0 2.4mm; border-top: 0.5pt solid var(--haarlijn); }
   .uitgelicht .blokken > div:first-child { border-top: 0; padding-top: 0; }
   .uitgelicht h3 { font-weight: 400; line-height: 1.25; margin-bottom: 1mm; }
