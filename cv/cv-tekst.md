@@ -70,7 +70,7 @@ Verantwoordelijk voor corporate ledencommunicatie en copy voor ledenwervingscamp
 **Zelfstandig copywriter & zanger van IOS**\
 2004 – 2010
 
-Freelance copywriter en conceptontwikkelaar, naast de muzikale heropleving van mijn band IOS.
+Freelance copywriter, naast de muzikale heropleving van mijn band IOS.
 
 **La Compagnie | Copywriter**\
 2001 – 2004
@@ -84,7 +84,7 @@ Redactie en tekstproductie. Hier leerde ik hoe je gortdroge persberichten ombouw
 
 ## AI & creatieve innovatie
 
-Sinds de release van ChatGPT in november 2022 onderzoek ik de mogelijkheden en beperkingen van AI voor het creatieve vak. Niet alleen in theorie, maar vooral door zelf te spelen en te bouwen. 
+Sinds de release van ChatGPT in november 2022 onderzoek ik de mogelijkheden en beperkingen van AI voor het creatieve vak. 
 
 - Implementatie van brand guides als AI-skills.
 - Ontwikkeling van *Phrontis*, een visual identity-agent die merkwaarden vertaalt naar logo's en huisstijlen.
