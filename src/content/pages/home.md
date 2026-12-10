@@ -112,7 +112,7 @@ over:
     - "Als copywriter, merkstrateeg en creatief ondernemer help ik al een kwart eeuw mensen en merken hun verhaal beter te vertellen, van startups tot multinationals en van CEO's tot artiesten. Er is veel veranderd sinds ik begon, maar sommige dingen blijven hetzelfde. Een bedrijf zonder verhaal is nog altijd zielloos en een verhaal zonder systeem zinloos. Daarom help ik je niet alleen het signaal te vinden, maar ook het te versterken."
     - "En bij dat laatste is wél iets wezenlijks veranderd. Met AI bouw ik systemen die het verhaal van mijn opdrachtgevers elke dag helpen vertellen. Slimmer, sneller en consistenter dan vroeger. Schrijven, denken, oordelen en kiezen blijft mensenwerk. Ik weet wat de machine kan ... en wat niet. Daarover schrijf ik onder meer in [Adformatie](https://www.adformatie.nl/communicatie/artificial-intelligence/we-kunnen-steeds-meer-met-ai-maar-begrijpen-steeds-minder)."
   # De tweede polaroid linkt naar de playlist met liedjes voor anderen.
-  polaroid_image: "joost2.jpg"
+  polaroid_image: "joost-podium.jpg"
   note: "Deze schreef\nik ook"
   spotify: "https://open.spotify.com/playlist/0MHIZMoMTXr9OPp10T20aX"
   linkedin: "https://www.linkedin.com/in/joost-marsman-4684b1"
