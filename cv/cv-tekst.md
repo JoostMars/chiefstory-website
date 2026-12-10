@@ -41,7 +41,7 @@ Ik ben nieuwsgierig, ondernemend en autodidact. Ik werk graag samen met mensen d
 ## Werkervaring
 
 **Chief Story | Merkstrateeg & creative director**\
-2022 – heden
+2024 – heden
 
 Zelfstandig strategisch, creatief en uitvoerend adviseur voor bedrijven en organisaties, van startups tot multinationals. Van identiteit en positionering tot merkverhaal, creatieve concepten en content. Daarnaast ontwikkel ik AI-gedreven systemen waarmee organisaties hun verhaal slimmer en consistenter kunnen vertellen.
 
