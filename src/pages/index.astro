@@ -168,10 +168,32 @@ const ster = Array.from({ length: 32 }, (_, i) => {
     zinnen.forEach((z, i) => {
       z.style.transform = y ? `translate3d(0, ${(-y * tempo[i % tempo.length]).toFixed(1)}px, 0)` : '';
     });
+    zetSignaal(y);
+  }
+  // Het signaal (Pauls citaat en de ster) gaat een klein stukje mee omhoog, trager
+  // dan de langzaamste ruiszin, en stopt vlak onder de polaroid.
+  const signaal = [...document.querySelectorAll<HTMLElement>('.signaal, .ster-houder')];
+  const polaroid = document.querySelector<HTMLElement>('.zwever');
+  const signaalTempo = 0.18;
+  let signaalMax = 0;
+  function meet() {
+    signaal.forEach((e) => (e.style.transform = ''));
+    if (!polaroid || !signaal.length) { signaalMax = 0; return; }
+    const onder = polaroid.getBoundingClientRect().bottom;
+    const boven = signaal[0].getBoundingClientRect().top;
+    signaalMax = Math.max(0, boven - onder - 32); // 32px lucht onder de polaroid
+  }
+  function zetSignaal(y: number) {
+    const d = Math.min(y * signaalTempo, signaalMax);
+    signaal.forEach((e) => (e.style.transform = d ? `translate3d(0, ${(-d).toFixed(1)}px, 0)` : ''));
   }
   if (zinnen.length) {
-    addEventListener('scroll', () => { if (!gepland) { gepland = true; requestAnimationFrame(zet); } }, { passive: true });
+    const opnieuw = () => { if (!gepland) { gepland = true; requestAnimationFrame(zet); } };
+    addEventListener('scroll', opnieuw, { passive: true });
+    addEventListener('resize', () => { meet(); zet(); });
     rust.addEventListener('change', zet);
+    addEventListener('load', () => { meet(); zet(); });
+    meet();
     zet();
   }
 </script>
