@@ -16,6 +16,10 @@
     Het rolprofiel neemt dan de plek in van de twee grote openingszinnen van
     het profiel; de rest van het profiel en het hele document blijven staan.
     Zo blijft het cv twee pagina's zonder dat er iets opnieuw ontworpen hoeft.
+  - Uitgelichte ervaring: <body class="ervaring"> toont het blok "Uitgelicht"
+    tussen Expertise en Werkervaring. Combineren: class="rol ervaring".
+  - <body class="kort"> laat de eerste zin van het profiel (bedtime stories) weg.
+    Reveal-versie (dec. 2026): class="ervaring kort".
   - Werkervaring breekt alleen tussen functies, nooit midden in één.
   - Copy is van Joost; wijzig niets zonder overleg.
 -->
@@ -55,6 +59,20 @@
   body:not(.rol) .rolprofiel { display: none; }
   body.rol .profiel .intro { display: none; }
   body.rol .profiel .rest { margin-top: 0; }
+  /* Variant: uitgelichte ervaring tussen Expertise en Werkervaring */
+  body:not(.ervaring) .uitgelicht { display: none; }
+  /* Variant: zonder de bedtime-stories-zin */
+  body.kort .bedtime { display: none; }
+  /* Met het blok Uitgelicht: strakker ritme, zodat het cv twee pagina's blijft */
+  body.ervaring section { margin-top: 4.2mm; }
+  body.ervaring .opleidingen li { padding: 0.8mm 0; }
+  body.ervaring .overig { margin-top: 3mm; }
+  body.ervaring .expertise .domein li { line-height: 1.4; }
+  body.ervaring .functie-item { padding: 1.8mm 0 2mm; }
+  body.ervaring .ai ul { margin-top: 2mm; }
+  body.ervaring .ai .intro { font-size: 10.5pt; }
+  body.ervaring .ai li { padding: 0.7mm 0; }
+  body.ervaring .kop { padding-top: 9mm; padding-bottom: 5mm; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
     font-family: var(--sans);
@@ -207,6 +225,13 @@
   .domein ul { list-style: none; }
   .domein li { line-height: 1.5; }
 
+  /* ---------- Uitgelicht (optioneel, vacaturespecifiek) ---------- */
+  .uitgelicht .blokken > div { padding: 2.2mm 0 2.4mm; border-top: 0.5pt solid var(--haarlijn); }
+  .uitgelicht .blokken > div:first-child { border-top: 0; padding-top: 0; }
+  .uitgelicht h3 { font-weight: 400; line-height: 1.25; margin-bottom: 1mm; }
+  .uitgelicht .scheider { display: none; }
+  .uitgelicht .onderwerp { font-size: 9pt; font-weight: 500; color: var(--inkt); margin-left: 2.2mm; }
+
   /* ---------- Werkervaring ---------- */
   .functies { list-style: none; }
   .functie-item {
@@ -326,7 +351,7 @@
   <section class="rij profiel">
     <h2 class="label">Profiel</h2>
     <div>
-      <p class="intro">Mijn liefde voor verhalen begon bij de <em>bedtime stories</em> van mijn vader. Mijn liefde voor taal begon met het schrijven van liedjes. Het reclamevak kreeg ik met de paplepel ingegoten: mijn ouders hadden een reclamebureau in Zwolle.</p>
+      <p class="intro"><span class="bedtime">Mijn liefde voor verhalen begon bij de <em>bedtime stories</em> van mijn vader. </span>Mijn liefde voor taal begon met het schrijven van liedjes. Het reclamevak kreeg ik met de paplepel ingegoten: mijn ouders hadden een reclamebureau in Zwolle.</p>
       <p class="intro">Ik wilde altijd al dingen maken die mensen raken. Daar ben ik rond mijn zestiende mee begonnen en nooit meer mee gestopt.</p>
       <div class="rest">
         <p>Inmiddels heb ik ruim 25 jaar ervaring in strategie, creatie en communicatie. Ik werkte aan bureau- en klantzijde, bouwde een maatschappelijk mediaplatform en richtte een eigen creatief bureau op. Sinds 2022 verdiep ik me intensief in de gevolgen én kansen van AI voor mijn vak.</p>
@@ -350,6 +375,21 @@
       <div class="domein">
         <h3>Innovatie</h3>
         <ul><li>AI-integratie</li><li>AI-adoptie</li><li>AI &amp; content</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Uitgelichte ervaring: alleen zichtbaar met <body class="ervaring"> (te combineren met "rol") -->
+  <section class="rij uitgelicht">
+    <h2 class="label">Uitgelicht</h2>
+    <div class="blokken">
+      <div>
+        <h3><span class="org">Ecclesia</span><span class="scheider"> — </span><span class="onderwerp">financiële gezondheid binnen Duurzame Inzetbaarheid</span></h3>
+        <p>Binnen Duurzame Inzetbaarheid bracht ik de financiële factor in beeld: geldzorgen kunnen samenhangen met vaker en langer uitvallen. Ik vertaalde die complexe relatie naar de essentie en bouwde van daaruit het verhaal op.</p>
+      </div>
+      <div>
+        <h3><span class="org">SAOZ</span><span class="scheider"> — </span><span class="onderwerp">planschade en nadeelcompensatie teruggebracht tot schaarste en keuzes</span></h3>
+        <p>Bij SAOZ werkte ik aan communicatie over planschade en nadeelcompensatie. Onder die complexe materie ligt een herkenbare spanning: steeds meer mensen en belangen komen samen op dezelfde vierkante kilometers. Dat leidt tot wrijving en lastige keuzes. Vanuit die essentie helpt SAOZ gemeenten en ontwikkelaars hun weg te vinden.</p>
       </div>
     </div>
   </section>
