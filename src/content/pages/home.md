@@ -99,7 +99,7 @@ werk:
     - name: "KRAGD Notarissen"
       tag: "Merkstrategie, copy en content"
       image: "werk/kragd.jpg"
-      ruis: "elk notariskantoor wil het liefst zoveel mogelijk aktes passeren in zo weinig mogelijk uren. Dat is het overheersende beeld. Wie daar tegenin gaat, heeft iets uit te leggen. En een notaris voor wie die akte slechts het alibi is om aan tafel te komen, is zeker niet voor iedereen. Hoe zorg je dat de juiste opdrachtgevers én kandidaten je weten te vinden?"
+      ruis: "elk notariskantoor wil het liefst zoveel mogelijk aktes passeren in zo weinig mogelijk uren. Toch? Bij KRAGD niet. Maar wie daar tegenin gaat, heeft iets uit te leggen. En een notaris voor wie die akte slechts het alibi is om aan tafel te komen, is zeker niet voor iedereen. Hoe zorg je dat de juiste opdrachtgevers én kandidaten je weten te vinden?"
       signaal: "[KRAGD Notarissen](https://kragd.nl/) kiest radicaal voor ondernemingen en ondernemende mensen. Vanuit een glasheldere visie: als notaris kun je maximaal van waarde zijn wanneer je de vraag achter de vraag kunt achterhalen en beantwoorden. Dat geeft ondernemende mensen de vrijheid om het beste uit zichzelf te halen. De akte is het sluitstuk."
       rol_label: "Mijn rol:"
       rollen: "merkstrateeg, copywriter (2021- heden)"
@@ -110,7 +110,7 @@ over:
   heading: "Een goed verhaal verdient een podium"
   body:
     - "Als copywriter, merkstrateeg en creatief ondernemer help ik al een kwart eeuw mensen en merken hun verhaal beter te vertellen, van startups tot multinationals en van CEO's tot artiesten. Er is veel veranderd sinds ik begon, maar sommige dingen blijven hetzelfde. Een bedrijf zonder verhaal is nog altijd zielloos en een verhaal zonder systeem zinloos. Daarom help ik je niet alleen het signaal te vinden, maar ook het te versterken."
-    - "En bij dat laatste is wél iets wezenlijks veranderd. Met AI bouw ik systemen die het verhaal van mijn opdrachtgevers elke dag helpen vertellen. Slimmer, sneller en consistenter dan vroeger. Schrijven, denken, oordelen en kiezen blijft mensenwerk. Ik weet wat de machine kan ... en wat niet. Daarover schrijf ik onder meer in [Adformatie](https://www.adformatie.nl/communicatie/artificial-intelligence/we-kunnen-steeds-meer-met-ai-maar-begrijpen-steeds-minder)."
+    - "En bij dat laatste is wél iets wezenlijks veranderd. Met AI bouw ik systemen die het verhaal van mijn opdrachtgevers elke dag helpen vertellen. Slimmer, sneller en consistenter dan ooit. Schrijven, denken, oordelen en kiezen blijft mensenwerk. Ik weet wat de machine kan ... en wat niet. Daarover schrijf ik onder meer in [Adformatie](https://www.adformatie.nl/communicatie/artificial-intelligence/we-kunnen-steeds-meer-met-ai-maar-begrijpen-steeds-minder)."
   # De tweede polaroid linkt naar de playlist met liedjes voor anderen.
   polaroid_image: "joost-podium.jpg"
   note: "Deze schreef\nik ook"
