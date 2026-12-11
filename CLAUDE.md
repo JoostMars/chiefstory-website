@@ -65,6 +65,14 @@ public/
 
 De bron van `public/joost-marsman-cv.pdf` staat in `cv/`: `cv.html` (opmaak, A4, max. twee pagina's), `cv-tekst.md` (Joosts tekst), fonts en de polaroidfoto. Na een wijziging: `python3 cv/maak-pdf.py` (Playwright/Chromium), dan pdf en bron samen committen. Vacaturespecifieke versie: `<body class="rol">` en het blok "Voor deze rol" invullen; dat vervangt de twee openingszinnen van het profiel, zodat het cv twee pagina's blijft. Daarnaast: `ervaring` toont het blok "Uitgelicht" (Ecclesia, SAOZ) en strakt het ritme aan, `kort` laat de bedtime-stories-zin weg. Een variant maken zonder het bestand te wijzigen: `python3 cv/maak-pdf.py cv/cv.html <doel.pdf> --variant "ervaring kort"` (zo is de Reveal-versie van december 2026 gemaakt). Vacaturespecifieke pdf's horen niet in deze publieke repo. Tekst niet wijzigen zonder Joost.
 
+## Vindbaarheid
+
+- `astro.config.mjs` heeft `site: 'https://www.chiefstory.nl'`; daarop draaien canonical, deelbeeld en schema.
+- `BaseLayout.astro` zet per pagina canonical, Open Graph-tags (deelkaartje op LinkedIn, WhatsApp, Slack) en gestructureerde gegevens (Person, Organization, WebSite). `geenIndex` (404) zet `noindex`.
+- `public/deelbeeld.png` (1200 × 630): naam, rol, polaroid, wig. Na een wijziging: LinkedIn Post Inspector om de cache te verversen.
+- `src/pages/sitemap.xml.ts` maakt `/sitemap.xml`; voeg daar nieuwe pagina's toe (met slash aan het eind, zoals Cloudflare ze serveert). `public/robots.txt` verwijst ernaar.
+- Google Search Console en Cloudflare Web Analytics stelt Joost zelf in (zijn accounts).
+
 ## Content bewerken
 
 Alle tekst staat in de **YAML-frontmatter** van `src/content/pages/home.md` — niet in de markdown-body, die is leeg. Bovenaan staat een commentaarblok met bewerkinstructies voor Joost. **Dat blok moet blijven staan.**

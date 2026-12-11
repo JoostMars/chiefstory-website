@@ -35,7 +35,7 @@
 # De titel verschijnt in het browsertabblad en als kop in Google.
 # De omschrijving is de grijze tekst eronder in de zoekresultaten.
 meta:
-  title: "Van ruis naar signaal"
+  title: "Joost Marsman · merkstrateeg en creative director"
   description: "Chief Story helpt organisaties hun verhaal scherp te krijgen en uit te dragen in merk, marketing, sales en AI."
 
 # Het zwarte blok bovenaan. Elke regel van 'lead' begint op een nieuwe regel.
