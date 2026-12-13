@@ -101,6 +101,10 @@ const schema = {
         --font-body: var(--font-sans);
         --max-width: 1120px;
         --gutter: 2rem;
+        /* Bewegingstaal: één lange, uitlopende curve voor hovers en onthullingen
+           (expo-out, zoals wearecollins.com), en een rustige in-uit voor dichtgaan. */
+        --ease-uit: cubic-bezier(0.19, 1, 0.22, 1);
+        --ease-inuit: cubic-bezier(0.645, 0.045, 0.355, 1);
       }
 
       html {

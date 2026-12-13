@@ -111,6 +111,13 @@ Foto's en logo's staan in `src/assets/`, niet in `public/`, zodat Astro ze schaa
 
 **Op telefoons (tot 640px) is de basismaat 19px** in plaats van 16px: `html { font-size: 118.75% }` in `BaseLayout.astro`. Alle maten staan in rem, dus koppen, tekst, knoppen, labels en de zijmarge schalen daarmee in één keer mee. Wil Joost mobiel groter of kleiner, dan is dat de enige knop; niet per element gaan sleutelen.
 
+## Beweging
+
+- Eén bewegingstaal: `--ease-uit` (expo-out, `cubic-bezier(0.19, 1, 0.22, 1)`) voor hovers en onthullingen, 0,6 tot 0,8 s; `--ease-inuit` voor dichtgaan. Beide in `BaseLayout.astro`. Geen verende curves meer.
+- `src/lib/accordeon.ts` laat de `<details>`-blokken (werk, reviews) soepel open- en dichtschuiven; bij 'beweging beperken' doet het niets.
+- Venster-effect: een geopend werkblok opent het beeld als kader (`clip-path` + schaal) en schuift de tekst omhoog.
+- Geen scrollbibliotheek (Lenis e.d.): het scrollen zelf blijft van de browser.
+
 ## Kleur
 
 Bijna wit, antraciet en zwart als achtergrond (hero, over, logo's, contact, header), plus één rood (`#C8401E`): het teken, de wig in de hero, labels en de reviewster. De ster is een bewuste uitzondering; zie `brand/README.md`.
