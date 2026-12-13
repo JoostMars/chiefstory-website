@@ -182,6 +182,8 @@ const ster = Array.from({ length: 32 }, (_, i) => {
     const onder = polaroid.getBoundingClientRect().bottom;
     const boven = signaal[0].getBoundingClientRect().top;
     signaalMax = Math.max(0, boven - onder - 32); // 32px lucht onder de polaroid
+    // Op telefoons minder: de ruimte die het signaal achterlaat, valt anders als gat boven 'Werk'.
+    if (matchMedia('(max-width: 760px)').matches) signaalMax = Math.min(signaalMax, 90);
   }
   function zetSignaal(y: number) {
     const d = Math.min(y * signaalTempo, signaalMax);
@@ -795,7 +797,7 @@ const ster = Array.from({ length: 32 }, (_, i) => {
       line-height: 3.125rem;
     }
 
-    .ruis-sectie { padding: 16rem 0 4rem; }
+    .ruis-sectie { padding: 16rem 0 0; }
     .werk { padding-bottom: 5rem; }
     .logo-raster { gap: 2.5rem; }
     .ruis p { margin-left: 0; }
@@ -812,6 +814,8 @@ const ster = Array.from({ length: 32 }, (_, i) => {
     .over-rechts { flex: none; }
     .case-inhoud :global(.case-beeld) { max-width: none; }
 
+    .cols { gap: 1.75rem; }
+    .over-rechts { padding-top: 0; }
     .over-links { width: 100%; }
     .echo {
       order: 1;
