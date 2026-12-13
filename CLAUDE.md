@@ -82,11 +82,11 @@ Alle tekst staat in de **YAML-frontmatter** van `src/content/pages/home.md` — 
 | `meta` | Paginatitel en meta-omschrijving |
 | `hero` | Zwart: label, kop "Van ruis naar signaal?", drie regels lead, polaroid (`polaroid_image`, `polaroid_caption` in handschrift) |
 | `ruis` | Vijf klantzinnen die bij scrollen vervagen (`cursief: true` per zin mag), dan het signaal: Pauls citaat, naam, en de rode reviewster naar `/reviews` |
-| `werk` | "Werk waar ik trots op ben": accordeon (`<details name="werk">`, alles standaard dicht). Per item naam, tag, beeld (`werk/…`), ruis, signaal, rollen, optioneel resultaat |
+| `werk` | "Werk waar ik trots op ben": accordeon (`<details name="werk">`, alles standaard dicht). Per item naam, tag, beeld (`werk/…`), ruis, signaal, rollen, optioneel resultaat (één zin, of een lijst voor opsommingstekens) |
 | `over` | Zwart: "Een goed verhaal verdient een podium" (`\n` in de kop mag), twee alinea's, polaroid met podiumfoto (Spotify) en notitie, LinkedIn |
 | `logos` | "Ik werkte ook voor": witte logo's met de rol in handschrift (`\n` voor een regelafbreking) |
 | `contact` | Zwart contactblok in `Footer.astro`: kop, e-mail, cv-link, credits |
-| `reviews` | Alleen voor `/reviews`: kop, lead, en per opdrachtgever quote, `full`, logo (`logo_groot: true` voor een smal logo) |
+| `reviews` | Alleen voor `/reviews`: kop, lead, en per opdrachtgever quote, `full`, `functie` (staat bij de naam; anders `company`), `company` (ook alt-tekst van het logo), logo (`logo_groot: true` voor een smal logo) |
 
 Links in de copy: `[tekst](https://…)` opent in een nieuw tabblad. Het schema in `content.config.ts` controleert elke sleutel; een tikfout geeft een fout met `home.md` als locatie.
 
