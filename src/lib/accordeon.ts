@@ -11,11 +11,21 @@ const UIT = 'cubic-bezier(0.19, 1, 0.22, 1)'; // expo-out, ook --ease-uit in Bas
 const INUIT = 'cubic-bezier(0.645, 0.045, 0.355, 1)';
 const LUCHT = 12; // px tussen header en bovenkant blok
 
-function naarBoven(d: HTMLElement, glijden: boolean) {
+function afstand(d: HTMLElement) {
   const kop = document.querySelector('header')?.getBoundingClientRect().height ?? 0;
-  const verschil = d.getBoundingClientRect().top - kop - LUCHT;
+  return d.getBoundingClientRect().top - kop - LUCHT;
+}
+
+function naarBoven(d: HTMLElement, glijden: boolean) {
+  const verschil = afstand(d);
   if (Math.abs(verschil) < 2) return;
   window.scrollTo({ top: Math.max(0, window.scrollY + verschil), behavior: glijden ? 'smooth' : 'instant' });
+}
+
+// Raakt de lezer het scherm of het wiel aan, dan stuurt de pagina niet meer bij.
+let lezerScrolt = false;
+for (const ev of ['touchstart', 'wheel', 'keydown'] as const) {
+  addEventListener(ev, () => { lezerScrolt = true; }, { passive: true, capture: true });
 }
 
 export function soepelOpenklappen(selector: string) {
@@ -53,10 +63,24 @@ export function soepelOpenklappen(selector: string) {
       }
 
       // Open: eerst de andere blokken direct dicht, zodat de opmaak vaststaat.
-      blokken.forEach((x) => { if (x !== d && x.open) x.open = false; });
+      // Klapte er een blok erboven dicht, dan springt de pagina meteen (glijden
+      // over die afstand wordt op telefoons onderbroken en eindigt dan ergens
+      // verderop). Anders glijdt hij het kleine stukje.
+      let erbovenDicht = false;
+      blokken.forEach((x) => {
+        if (x !== d && x.open) {
+          if (x.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING) erbovenDicht = true;
+          x.open = false;
+        }
+      });
       const van = d.offsetHeight;
       d.open = true;
-      naarBoven(d, beweeg);
+      lezerScrolt = false;
+      naarBoven(d, beweeg && !erbovenDicht);
+      // Vangnet: staat het blok na het openen niet bovenaan, dan alsnog.
+      const bijsturen = () => { if (!lezerScrolt && d.open && Math.abs(afstand(d)) > 4) naarBoven(d, false); };
+      setTimeout(bijsturen, 120);
+      setTimeout(bijsturen, beweeg ? 900 : 300);
       if (!beweeg) return;
       const naar = d.offsetHeight;
       d.style.overflow = 'hidden';
