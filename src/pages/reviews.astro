@@ -34,7 +34,7 @@ const { reviews, contact, over } = page!.data;
             <summary>
               <span class="dicht">
                 <span class="dicht-quote">{r.quote}</span>
-                <span class="dicht-naam">{r.name}, {r.company}</span>
+                <span class="dicht-naam">{r.name}, {r.functie ?? r.company}</span>
               </span>
               <span class="plus" aria-hidden="true">+</span>
             </summary>
@@ -42,7 +42,7 @@ const { reviews, contact, over } = page!.data;
               <div class="links">
                 <Wig class="review-wig" />
                 <p class="quote">{r.quote}</p>
-                <p class="naam"><strong>{r.name}</strong><br /><span>{r.company}</span></p>
+                <p class="naam"><strong>{r.name}</strong><br /><span>{r.functie ?? r.company}</span></p>
                 {r.logo && (
                   <Image
                     src={beeld(r.logo, 'logos/')}

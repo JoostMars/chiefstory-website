@@ -43,7 +43,7 @@ const pages = defineCollection({
             signaal: z.string(),
             rol_label: z.string(),
             rollen: z.string(),
-            resultaat: z.array(z.string()).optional(),
+            resultaat: z.union([z.string(), z.array(z.string())]).optional(),
           })
         )
         .nonempty(),
@@ -94,6 +94,8 @@ const pages = defineCollection({
         .array(
           z.object({
             name: z.string(),
+            // Functie zoals hij bij de naam staat ("partner KRAGD Notarissen"); zonder functie toont de pagina company.
+            functie: z.string().optional(),
             company: z.string(),
             logo: z.string().optional(),
             logo_groot: z.boolean().optional(),

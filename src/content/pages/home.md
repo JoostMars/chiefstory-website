@@ -36,16 +36,15 @@
 # De omschrijving is de grijze tekst eronder in de zoekresultaten.
 meta:
   title: "Joost Marsman · merkstrateeg en creative director"
-  description: "Chief Story helpt organisaties hun verhaal scherp te krijgen en uit te dragen in merk, marketing, sales en AI."
+  description: "Chief Story | Joost Marsman zorgt dat organisaties hun positionering en verhaal scherp krijgen en beter vertellen in merk, marketing, sales en AI."
 
 # Het zwarte blok bovenaan. Elke regel van 'lead' begint op een nieuwe regel.
 hero:
   label: "Joost Marsman · merkstrateeg en creative director"
   h1: "Van ruis\nnaar signaal?"
   lead:
-    - "25 jaar strategie, copy, creatie en eindredactie."
+    - "25 jaar merkstrategie, positionering en creatie."
     - "Nu beschikbaar voor interim en projecten."
-    - "16 tot 32 uur per week. Zolang de voorraad strekt."
   # De polaroid die over de rand valt en naar 'Ik over mij' springt.
   polaroid_image: "joost.jpg"
   polaroid_caption: "Hello there"
@@ -71,46 +70,49 @@ werk:
   label: "Werk waar ik trots op ben"
   items:
     - name: "MaatschapWij"
-      tag: "Platform, content & community"
+      tag: "Team lead, content & community"
       image: "werk/maatschapwij.jpg"
       ruis: "Als we op onze schermen kijken, zien we klimaatverandering, groeiende ongelijkheid, polarisatie en een failliet economisch systeem. En hoe meer slecht nieuws over ons wordt uitgestort, hoe machtelozer we ons voelen. Hoe draaien we dat om?"
-      signaal: "de uitdagingen zijn overal, maar positieve verandering ook. [MaatschapWij](https://maatschapwij.nu/) is hét inspiratieplatform voor een groen, gezond en verbonden Nederland. Om te laten zien dat je nooit te klein bent om impact te maken. Dat het wél kan. En dat het al gebeurt. Elke dag."
+      signaal: "de uitdagingen zijn overal, maar positieve verandering ook. Met een team van 6 tot 8 bevlogen collega’s bouwden we [MaatschapWij](https://maatschapwij.nu/); hét inspiratieplatform voor een groen, gezond en verbonden Nederland. Om te laten zien dat je nooit te klein bent om impact te maken. Dat het wél kan. En dat het al gebeurt. Elke dag."
       rol_label: "Mijn rollen:"
-      rollen: "creative director, team lead, copywriter, eindredacteur (2016-2021)"
+      rollen: "team lead, creative director, copywriter (2016-2021)"
       resultaat:
         - "Een platform dat al 10 jaar impact maakt"
         - "62K volgers op social media"
         - "10K nieuwsbrief abonnees"
         - "een community van positieve changemakers"
     - name: "Barentsz"
-      tag: "Merkstrategie, creative direction, copy"
+      tag: "Merkstrategie, creative direction & copywriting"
       image: "werk/barentsz.jpg"
       ruis: "Barentsz heeft een unieke visie op duurzame houtbouw en opereert anders dan traditionele partijen. Door de grens tussen architect, bouwer en ontwikkelaar weg te halen bouwen ze slimmer, sneller en duurzamer. Maar als niemand anders zo denkt en werkt, hoe overtuig je ze dan?"
       signaal: "we bouwden een merk waar bijna niemand aan merkdenken doet: [Barentsz Ontdekkingshuizen](https://barentsz.nl/). Van positionering, identiteit en tone of voice tot content en online marketing, en jarenlang als strategisch-creatief klankbord van de directie."
       rol_label: "Mijn rollen:"
-      rollen: "merkstrateeg, creative director, copywriter (2015-2025)"
-    - name: "Thirteen Barrels"
-      tag: "Magazine"
-      image: "werk/thirteen-barrels.jpg"
-      ruis: "SAAM Restaurant is een fine dining restaurant met een uniek verhaal dat draait om meer dan lekker eten alleen. Genieten van de goede dingen des levens kan hand in hand gaan met goed doen voor elkaar en de planeet. Maar hoe geef je dat gedachtegoed mee aan je gasten?"
-      signaal: "een art-heavy magazine over eten, wijn en ondernemen dat op niets anders lijkt. Verhalen, interviews, kunst en fotografie, en elke editie rond een eigen thema. Alleen voor gasten. Snel [een tafel reserveren](https://www.saamrestaurant.nl/) dus."
-      rol_label: "Mijn rollen:"
-      rollen: "concept, redactie en eindredactie (2020-2027)"
+      rollen: "klankbord directie, merkstrateeg, creative director, copywriter (2015-2025)"
+      resultaat: "een herkenbaar en sterk merk in de wereld van duurzame houtbouw. 40+ particuliere huizen gerealiseerd, en een succesvolle zakelijke propositie voor projectmatige bouw."
     - name: "KRAGD Notarissen"
-      tag: "Merkstrategie, copy en content"
+      tag: "Merkstrategie, copy & content"
       image: "werk/kragd.jpg"
-      ruis: "elk notariskantoor wil het liefst zoveel mogelijk aktes passeren in zo weinig mogelijk uren. Toch? Bij KRAGD niet. Maar wie daar tegenin gaat, heeft iets uit te leggen. En een notaris voor wie die akte slechts het alibi is om aan tafel te komen, is zeker niet voor iedereen. Hoe zorg je dat de juiste opdrachtgevers én kandidaten je weten te vinden?"
+      ruis: "elk notariskantoor wil het liefst zoveel mogelijk aktes passeren in zo weinig mogelijk uren. Toch? KRAGD niet. Maar een notaris voor wie die akte slechts het alibi is om aan tafel te komen, is zeker niet voor iedereen. Hoe zorg je dat de juiste opdrachtgevers én kandidaten je weten te vinden?"
       signaal: "[KRAGD Notarissen](https://kragd.nl/) kiest radicaal voor ondernemingen en ondernemende mensen. Vanuit een glasheldere visie: als notaris kun je maximaal van waarde zijn wanneer je de vraag achter de vraag kunt achterhalen en beantwoorden. Dat geeft ondernemende mensen de vrijheid om het beste uit zichzelf te halen. De akte is het sluitstuk."
       rol_label: "Mijn rol:"
-      rollen: "merkstrateeg, copywriter (2021- heden)"
+      rollen: "klankbord directie, merkstrateeg, copywriter (2021- heden)"
+      resultaat: "een onderscheidende positionering waardoor de juiste opdrachtgevers én nieuwe collega’s KRAGD steeds makkelijker weten te vinden. Kies en word gekozen."
+    - name: "Thirteen Barrels"
+      tag: "Creatie & realisatie"
+      image: "werk/thirteen-barrels.jpg"
+      ruis: "SAAM restaurant is fine dining met een uniek verhaal dat draait om meer dan lekker eten alleen. Genieten van de goede dingen des levens kan hand in hand gaan met goed doen voor elkaar en de planeet. Maar hoe geef je dat gedachtegoed mee aan je gasten?"
+      signaal: "een art-heavy magazine over eten, wijn en ondernemen dat op niets anders lijkt. Verhalen, interviews, kunst en fotografie, en elke editie rond een eigen thema. Alleen voor gasten. Snel [een tafel reserveren](https://www.saamrestaurant.nl/) dus."
+      rol_label: "Mijn rollen:"
+      rollen: "creatief concept, creative direction en redactie (2020-2027)"
+      resultaat: "SAAM restaurant draagt haar visie op fine dining op een creatieve manier uit. Gasten verlaten het restaurant met een unieke ‘conversation starter’ om dat verhaal door te vertellen."
 
 # Het zwarte blok 'Ik over mij'. In 'body' wordt [tekst](url) een link.
 over:
   label: "Ik over mij"
   heading: "Een goed verhaal verdient een podium"
   body:
-    - "Als copywriter, merkstrateeg en creatief ondernemer help ik al een kwart eeuw mensen en merken hun verhaal beter te vertellen, van startups tot multinationals en van CEO's tot artiesten. Er is veel veranderd sinds ik begon, maar sommige dingen blijven hetzelfde. Een bedrijf zonder verhaal is nog altijd zielloos en een verhaal zonder systeem zinloos. Daarom help ik je niet alleen het signaal te vinden, maar ook het te versterken."
-    - "En bij dat laatste is wél iets wezenlijks veranderd. Met AI bouw ik systemen die het verhaal van mijn opdrachtgevers elke dag helpen vertellen. Slimmer, sneller en consistenter dan ooit. Schrijven, denken, oordelen en kiezen blijft mensenwerk. Ik weet wat de machine kan ... en wat niet. Daarover schrijf ik onder meer in [Adformatie](https://www.adformatie.nl/communicatie/artificial-intelligence/we-kunnen-steeds-meer-met-ai-maar-begrijpen-steeds-minder)."
+    - "Al 25 jaar zorg ik dat mensen en merken hun verhaal beter vertellen, van directietafel tot website, van startups tot multinationals en van CEO's tot artiesten. Ik heb solo gewerkt, teams aangestuurd en mijn eigen bureau geleid. Er is veel veranderd sinds ik begon, maar sommige dingen blijven hetzelfde. Een bedrijf zonder verhaal is nog altijd zielloos en een verhaal zonder systeem zinloos. Daarom help ik je niet alleen het signaal te vinden, maar ook het te versterken."
+    - "En bij dat laatste is wél iets veranderd. AI kan je helpen je verhaal sneller, slimmer en consistenter te vertellen. Het schrijven, denken, oordelen en kiezen blijft mensenwerk. Sinds 2022 werk ik elke dag met AI en help ik mijn opdrachtgevers er systematisch mee te werken. Ik weet wat de machine kan ... en wat niet. Daarover schrijf ik onder meer in [Adformatie](https://www.adformatie.nl/communicatie/artificial-intelligence/we-kunnen-steeds-meer-met-ai-maar-begrijpen-steeds-minder)."
   # De tweede polaroid linkt naar de playlist met liedjes voor anderen.
   polaroid_image: "joost-podium.jpg"
   note: "Deze schreef\nik ook"
@@ -137,7 +139,7 @@ logos:
     - name: "Vereniging Eigen Huis"
       logo: "veh-wit.png"
       width: 240
-      role: "Merkstrategie &\ncorporate copy"
+      role: "Merkpositionering &\ncorporate copy"
 
 # Het contactblok, op de homepage en op /reviews.
 contact:
@@ -163,33 +165,36 @@ reviews:
   page_description: "Vier opdrachtgevers over werken met Chief Story: positionering, merkverhaal en een systeem dat het verhaal elke dag vertelt."
   items:
     - name: "Paul Jansen"
-      company: "EBC Nederland / Ecclesia"
+      functie: "director business development Ecclesia Risk & Benefits"
+      company: "Ecclesia Risk & Benefits"
       logo: "ecclesia-zwart.png"
       quote: "Wil je van idee naar heldere communicatiestrategie, dan bel je Joost."
       full:
-        - "Als vakspecialist word je blind voor de simpele vraag: hoe vertaal je wat je doet naar communicatie die mensen begrijpen? Wij lieten een buitenstaander naar onze wereld kijken. Joost stelde de juiste vragen, maar ook onverwachte vragen die een ander licht op de zaken wierpen. Vervolgens vertaalde hij dat in een heldere boodschap die een groot publiek begreep en aansprak."
-        - "Wat hij voor ons deed: moeilijke financiële zaken omzetten in communicatie die uitnodigt tot het gesprek. Wij zagen daardoor scherper dat een heldere boodschap bepalend is voor je aantrekkelijkheid en acquisitie. Wil je van idee naar heldere communicatiestrategie, dan bel je Joost. Bel je niet, dan mis je in elk geval de kans om eens anders naar je business te kijken."
+        - "“Als vakspecialist word je blind voor de simpele vraag: hoe vertaal je wat je doet naar communicatie die mensen begrijpen? Wij lieten een buitenstaander naar onze wereld kijken. Joost stelde de juiste, soms onverwachte vragen die een ander licht op de zaken wierpen. Vervolgens vertaalde hij dat in een heldere boodschap die een groot publiek begreep en aansprak.”"
+        - "“Wat hij voor ons deed: onze positionering aanscherpen en moeilijke financiële zaken omzetten in communicatie die uitnodigt tot het gesprek. Wil je van idee naar heldere communicatiestrategie, dan bel je Joost. Bel je niet, dan mis je in elk geval de kans om eens heel anders naar je business te kijken.”"
     - name: "Richard Verbeek"
+      functie: "partner KRAGD Notarissen"
       company: "KRAGD Notarissen"
       logo: "kragd-zwart.png"
       quote: "Een concurrent zou ik nooit naar hem doorverwijzen."
       full:
-        - "We vroegen Joost om de teksten op onze website te herschrijven. Het werd een nieuwe website, een opgefrist logo én een nieuwe tekst. Maar het belangrijkste gebeurde ernaast: we zijn zelfbewuster naar KRAGD gaan kijken en dat veel meer gaan uitdragen. Joost probeert eerst je bedrijf en wat jou anders maakt heel goed te begrijpen, stelt nieuwsgierige vragen en komt dan met heldere ideeën om de ziel van je bedrijf in woord en beeld te vangen. Dat hadden we van tevoren niet verwacht."
-        - "We opereren nu met meer zelfvertrouwen en maken duidelijkere keuzes in wat we wel en niet doen. We zijn trotser op wat we doen, en dat trekt nieuwe klanten én collega's aan. Een concurrent zou ik nooit naar hem doorverwijzen. Dat zegt denk ik alles."
+        - "“Joost probeert eerst je bedrijf en wat jou anders maakt heel goed te begrijpen, stelt nieuwsgierige vragen en komt dan met heldere ideeën om de ziel van je organisatie in woord en beeld te vangen. Het leidde tot een scherper verhaal, een nieuwe website en een opgefrist logo. Maar het belangrijkste gebeurde erna: we zijn zelfbewuster naar KRAGD gaan kijken en dat veel meer gaan uitdragen.”"
+        - "“We opereren nu met meer zelfvertrouwen en maken duidelijkere keuzes in wat we wel en niet doen. We zijn trotser op wat we doen, en dat trekt nieuwe klanten én collega's aan. Een concurrent zou ik nooit naar hem doorverwijzen. Dat zegt denk ik alles.”"
     - name: "Johan Geleijns"
+      functie: "algemeen directeur SAOZ"
       company: "SAOZ advies in onroerende zaken"
       logo: "saoz-zwart.png"
       quote: "We weten nog steeds met nieuwe invalshoeken ons verhaal te vertellen."
       full:
-        - "De samenwerking begon met het schrijven van onze blogposts en nieuwsbrieven, en groeide uit tot een totaalpakket, van contentmarketing tot strategie en soms zelfs bijna sales. Joost kan als geen ander de kernboodschappen uit gesprekken halen, actief meepraten over de strategie en meedenken over de positionering van je bedrijf."
-        - "We zijn samen zo'n tien jaar geleden begonnen met het claimen van autoriteit. Dat is ruimschoots gelukt. En we weten nog steeds met nieuwe invalshoeken ons verhaal te vertellen. Joost denkt inmiddels ook mee over AI oplossingen voor onze werkzaamheden."
+        - "“Joost kan als geen ander de kernboodschappen uit gesprekken halen, actief meepraten over de strategie en meedenken over de positionering van je bedrijf. De samenwerking begon met het schrijven van onze blogposts en nieuwsbrieven en groeide uit tot een totaalpakket, van contentmarketing tot positionering en strategie, en soms zelfs bijna sales.”"
+        - "“We zijn samen zo'n tien jaar geleden begonnen met het claimen van autoriteit. Dat is ruimschoots gelukt. En we weten nog steeds met nieuwe invalshoeken ons verhaal te vertellen. Joost denkt inmiddels ook mee over AI oplossingen voor onze werkzaamheden.”"
     - name: "Derk Jan Wentink"
+      functie: "co-founder Barentsz Ontdekkingshuizen"
       company: "Barentsz Ontdekkingshuizen"
       logo: "barentsz-zwart.png"
       logo_groot: true
       quote: "Joost wist dat we daar moesten staan. En het bleek een goede zet."
       full:
-        - "We hebben Joost ingeschakeld toen Barentsz net begon, voor de vragen die ertoe doen: wat is Barentsz, welk probleem lossen we op en welk verhaal vertellen we daaromheen? Kortom: de positionering. Gaandeweg werd zijn rol vooral die van klankbord. Periodiek herijken van waar we mee bezig zijn, wie onze doelgroep is, hoe we herkenbaar blijven als de markt verandert."
-        - "Iemand van buiten zit niet in de tunnel waarin je als ondernemer zit. Zo werk je áán je bedrijf in plaats van erin. Dat hoor je in elke *business talk*, maar er tijd voor vrijmaken is een tweede."
-        - "Merkdenken is in de bouwwereld ongebruikelijk. Daarmee onderscheiden we ons, en de markt herkent dat. Onze deelname aan Provada was bijvoorbeeld een stap die we zelf niet zo snel hadden gezet. Joost wist dat we daar moesten staan. En het bleek een goede zet."
+        - "“We hebben Joost ingeschakeld toen Barentsz net begon, voor de vragen die ertoe doen: wat is Barentsz, welk probleem lossen we op en welk verhaal vertellen we daarover? Kortom: de positionering. Met Soul Kitchen verzorgde hij jarenlang de branding, communicatie en contentmarketing. Gaandeweg werd zijn rol vooral die van klankbord. Periodiek herijken van waar we mee bezig zijn, wie onze doelgroep is, hoe we herkenbaar blijven als de markt verandert.”"
+        - "“Merkdenken is in de bouwwereld ongebruikelijk. Daarmee onderscheiden we ons, en de markt herkent dat. Onze deelname aan Provada was bijvoorbeeld een stap die we zelf niet zo snel hadden gezet. Joost wist dat we daar moesten staan. En het bleek een goede zet.”"
 ---

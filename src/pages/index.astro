@@ -82,8 +82,8 @@ const ster = Array.from({ length: 32 }, (_, i) => {
                   <p><strong>{w.rol_label}</strong> {w.rollen}</p>
                   {w.resultaat && (
                     <>
-                      <p class="res-kop"><strong>Het resultaat:</strong></p>
-                      <ul>{w.resultaat.map((r) => <li>{r}</li>)}</ul>
+                      <p class="res-kop"><strong>Het resultaat:</strong>{typeof w.resultaat === 'string' && ` ${w.resultaat}`}</p>
+                      {Array.isArray(w.resultaat) && <ul>{w.resultaat.map((r) => <li>{r}</li>)}</ul>}
                     </>
                   )}
                 </div>
