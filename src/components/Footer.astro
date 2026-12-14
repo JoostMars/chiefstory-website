@@ -84,10 +84,16 @@ const { contact, linkedin, lijn = false } = Astro.props;
     font-weight: 500;
   }
 
-  a { transition: opacity 0.8s var(--ease-uit); }
+  a { transition: opacity 0.8s var(--ease-uit), transform 0.8s var(--ease-uit); }
 
   a:hover {
     opacity: 0.75;
+  }
+
+  /* Het mailadres wordt bij hover ook een puntje groter. */
+  .mail:hover,
+  .mail:focus-visible {
+    transform: scale(1.04);
   }
 
   footer {

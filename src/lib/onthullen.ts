@@ -19,8 +19,13 @@ export function onthullen(selectors: string[]) {
         el.style.transitionDelay = `${(i * STAP).toFixed(2)}s`;
         el.classList.add('in');
         io.unobserve(el);
-        // Na afloop de vertraging weg, anders reageren hovers traag.
-        setTimeout(() => (el.style.transitionDelay = ''), 2200 + i * STAP * 1000);
+        // Na afloop het element helemaal vrijgeven: vertraging, klasse en markering weg,
+        // zodat de eigen hover-stijlen (opacity, transform) weer gewoon werken.
+        setTimeout(() => {
+          el.style.transitionDelay = '';
+          el.classList.remove('in');
+          el.removeAttribute('data-o');
+        }, 2200 + i * STAP * 1000);
       });
     },
     { rootMargin: '0px 0px -8% 0px' }
