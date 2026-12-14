@@ -90,9 +90,12 @@ const { contact, linkedin, lijn = false } = Astro.props;
     opacity: 0.75;
   }
 
-  /* Het mailadres wordt bij hover ook een puntje groter. */
+  /* Mailadres, LinkedIn en cv worden bij hover ook een puntje groter. */
+  .links a { display: inline-block; }
   .mail:hover,
-  .mail:focus-visible {
+  .mail:focus-visible,
+  .links a:hover,
+  .links a:focus-visible {
     transform: scale(1.04);
   }
 
