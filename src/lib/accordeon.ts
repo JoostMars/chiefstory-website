@@ -19,7 +19,10 @@ function afstand(d: HTMLElement) {
 function naarBoven(d: HTMLElement, glijden: boolean) {
   const verschil = afstand(d);
   if (Math.abs(verschil) < 2) return;
-  window.scrollTo({ top: Math.max(0, window.scrollY + verschil), behavior: glijden ? 'smooth' : 'instant' });
+  const doel = Math.max(0, window.scrollY + verschil);
+  // Met zacht scrollen (laptop) via Lenis, anders vechten twee scrollers.
+  if (window.__lenis) window.__lenis.scrollTo(doel, { immediate: !glijden, duration: 1.2, force: true });
+  else window.scrollTo({ top: doel, behavior: glijden ? 'smooth' : 'instant' });
 }
 
 // Raakt de lezer het scherm of het wiel aan, dan stuurt de pagina niet meer bij.
@@ -56,7 +59,7 @@ export function soepelOpenklappen(selector: string) {
         const naar = d.offsetHeight;
         d.open = true;
         d.style.overflow = 'hidden';
-        anim = d.animate({ height: [`${van}px`, `${naar}px`] }, { duration: 450, easing: INUIT });
+        anim = d.animate({ height: [`${van}px`, `${naar}px`] }, { duration: 700, easing: INUIT });
         anim.onfinish = () => { d.open = false; klaar(); };
         anim.oncancel = klaar;
         return;
@@ -76,15 +79,16 @@ export function soepelOpenklappen(selector: string) {
       const van = d.offsetHeight;
       d.open = true;
       lezerScrolt = false;
-      naarBoven(d, beweeg && !erbovenDicht);
+      const glijdt = beweeg && !erbovenDicht;
+      naarBoven(d, glijdt);
       // Vangnet: staat het blok na het openen niet bovenaan, dan alsnog.
       const bijsturen = () => { if (!lezerScrolt && d.open && Math.abs(afstand(d)) > 4) naarBoven(d, false); };
-      setTimeout(bijsturen, 120);
-      setTimeout(bijsturen, beweeg ? 900 : 300);
+      if (!glijdt) setTimeout(bijsturen, 120);
+      setTimeout(bijsturen, beweeg ? 1300 : 300);
       if (!beweeg) return;
       const naar = d.offsetHeight;
       d.style.overflow = 'hidden';
-      anim = d.animate({ height: [`${van}px`, `${naar}px`] }, { duration: 700, easing: UIT });
+      anim = d.animate({ height: [`${van}px`, `${naar}px`] }, { duration: 1100, easing: UIT });
       anim.onfinish = klaar;
       anim.oncancel = klaar;
     });

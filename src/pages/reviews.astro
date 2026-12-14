@@ -166,7 +166,7 @@ const { reviews, contact, over } = page!.data;
     font-size: 2.5rem;
     line-height: 1;
     font-weight: 300;
-    transition: transform 0.6s var(--ease-uit);
+    transition: transform 1s var(--ease-uit);
   }
 
   /* Open: de balk wordt een sluitkruisje rechtsboven, de inhoud neemt het over. */
@@ -261,7 +261,7 @@ const { reviews, contact, over } = page!.data;
   }
 
   /* Open: de inhoud schuift rustig omhoog. */
-  .review[open] .open { animation: omhoog 0.9s var(--ease-uit) both; }
+  .review[open] .open { animation: omhoog 1.3s var(--ease-uit) 0.1s both; }
   @keyframes omhoog {
     from { opacity: 0; transform: translateY(1.5rem); }
     to { opacity: 1; transform: none; }

@@ -178,9 +178,56 @@ const schema = {
           font-size: 118.75%;
         }
       }
+
+      /* ---------- Onthullen (src/lib/onthullen.ts) ----------
+         Alleen als het script draait (klasse 'onthul' op html), anders staat alles er gewoon. */
+      .onthul [data-o] {
+        opacity: 0;
+        translate: 0 2.25rem;
+        transition: opacity 1.4s var(--ease-uit), translate 1.6s var(--ease-uit);
+      }
+      .onthul [data-o='kop'] {
+        opacity: 1;
+        translate: 0 0.5em;
+        clip-path: inset(0 0 100% 0);
+        transition: clip-path 1.6s var(--ease-uit), translate 1.6s var(--ease-uit);
+      }
+      .onthul [data-o].in { opacity: 1; translate: 0 0; }
+      .onthul [data-o='kop'].in { clip-path: inset(-0.1em -0.1em -0.3em -0.1em); }
+
+      /* Lenis: het browser-eigen gladde scrollen uit zodra Lenis het overneemt. */
+      html.lenis, html.lenis body { height: auto; }
+      .lenis.lenis-smooth { scroll-behavior: auto !important; }
+      .lenis.lenis-stopped { overflow: clip; }
     </style>
+    <script is:inline>
+      // Verstop de te onthullen elementen alleen als het script ze ook weer laat zien.
+      // Vangnet: draait onthullen.ts na 3 s nog niet, dan alles gewoon tonen.
+      (function () {
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var h = document.documentElement;
+        h.classList.add('onthul');
+        setTimeout(function () { if (!h.classList.contains('onthul-klaar')) h.classList.remove('onthul'); }, 3000);
+      })();
+    </script>
   </head>
   <body>
     <slot />
+    <script>
+      import '../lib/zacht-scrollen';
+      import { onthullen } from '../lib/onthullen';
+      onthullen([
+        // home
+        '.hero-label', '.hero h1', '.hero-lead', '.zwever',
+        '.signaal-zin', '.signaal-naam', '.ster',
+        '.werk .label', '.case',
+        '.over .label', '.echo-kop', '.echo', '.over-rechts p', '.li-link',
+        '.logos .label', '.logo-item',
+        // reviews
+        '.kop .label', '.kop h1', '.kop .lead', '.review',
+        // contact (elke pagina)
+        '#contact h2', '#contact .mail', '#contact .links',
+      ]);
+    </script>
   </body>
 </html>
