@@ -149,7 +149,7 @@ contact:
   cv_label: "Download cv"
   linkedin_label: "LinkedIn"
   credits:
-    - "Photo’s by Tony Docekal"
+    - "Photo’s by Tony Docekal & Hans-Peter van Velthoven"
     - "Website by Claude & me"
 
 # De pagina /reviews. De eerste review staat open, de rest klapt open als je erop klikt.
