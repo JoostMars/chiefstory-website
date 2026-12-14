@@ -113,10 +113,12 @@ Foto's en logo's staan in `src/assets/`, niet in `public/`, zodat Astro ze schaa
 
 ## Beweging
 
-- Eén bewegingstaal: `--ease-uit` (expo-out, `cubic-bezier(0.19, 1, 0.22, 1)`) voor hovers en onthullingen, 0,6 tot 0,8 s; `--ease-inuit` voor dichtgaan. Beide in `BaseLayout.astro`. Geen verende curves meer.
+- Eén bewegingstaal: `--ease-uit` (expo-out, `cubic-bezier(0.19, 1, 0.22, 1)`) voor hovers en onthullingen, 1 tot 1,6 s; `--ease-inuit` voor dichtgaan. Beide in `BaseLayout.astro`. Geen verende curves meer.
 - `src/lib/accordeon.ts` laat de `<details>`-blokken (werk, reviews) soepel open- en dichtschuiven; bij 'beweging beperken' doet het niets.
 - Venster-effect: een geopend werkblok opent het beeld als kader (`clip-path` + schaal) en schuift de tekst omhoog.
-- Geen scrollbibliotheek (Lenis e.d.): het scrollen zelf blijft van de browser.
+- Zacht scrollen: `src/lib/zacht-scrollen.ts` (Lenis), **alleen** op apparaten met muis of trackpad (`hover: hover` en `pointer: fine`) en niet bij 'beweging beperken'. Op telefoons scrolt de browser zelf. Ankerlinks (#werk, #over, #contact) lopen daar via Lenis; `accordeon.ts` scrolt via `window.__lenis` als die bestaat. Uitzetten: de import in `BaseLayout.astro` weghalen.
+- Binnenkomen: `src/lib/onthullen.ts` met de lijst selectors onderaan `BaseLayout.astro`. Koppen (h1–h3) schuiven onder een `clip-path`-masker omhoog, de rest komt zacht omhoog en in beeld. Gebruikt de CSS-eigenschap `translate`, niet `transform` (die is van de parallax en de hovers). Een element uitzetten: uit de lijst halen.
+- Tempo sinds 14 december 2026: accordeon 1,1 s open en 0,7 s dicht, venster-effect 1,6 s, hovers rond 1 s.
 
 ## Kleur
 
