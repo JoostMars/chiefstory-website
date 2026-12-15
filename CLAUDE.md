@@ -67,7 +67,7 @@ De bron van `public/joost-marsman-cv.pdf` staat in `cv/`: `cv.html` (opmaak, A4,
 
 ## LinkedIn-beeld
 
-`templates/linkedin/`: carrousels en losse kaarten (1080 × 1350) uit een JSON-bestand, in de vorm van `brand/`. `node templates/linkedin/maak.cjs <post.json>` maakt PNG's en een pdf in `templates/linkedin/uit/` (niet in git). Slidetypen en regels: `templates/linkedin/README.md`. Hoort niet bij de site: Astro bouwt deze map niet mee.
+`templates/linkedin/`: sliders en losse kaarten (1080 × 1350) uit een JSON-bestand, alleen copy. `node templates/linkedin/maak.cjs <post.json>` maakt PNG's en een pdf in `templates/linkedin/uit/` (niet in git). Koppen in Inter Tight met het teken vóór het eerste woord: een bewuste afwijking van `brand/README.md` (Joost, 15 december 2026). Uitleg: `templates/linkedin/README.md`. Hoort niet bij de site: Astro bouwt deze map niet mee.
 
 ## Vindbaarheid
 
