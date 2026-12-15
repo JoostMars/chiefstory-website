@@ -42,7 +42,8 @@ Per slide mag `"diagonaal": true` het grijze vlak in de hoek van de wig toevoege
 - Koppen in de letter van het logo (Inter Tight 600), tekst in DM Sans.
 - Het teken staat altijd vóór het eerste woord, in de maten van de lockup: even hoog als de kapitalen, 0,22 × de lettergrootte ervoor.
 - Groot genoeg voor een telefoon: kop 128 px, tekst 66 px. Past de tekst niet, dan meldt het script welke slide te vol is. Inkorten, niet verkleinen.
-- Dit wijkt bewust af van `brand/README.md`, waar Inter Tight alleen het woordmerk is en het teken alleen bij citaten van anderen hangt.
+- Dit is een vastgelegde uitzondering in `brand/README.md`: elders is Inter Tight alleen het woordmerk en hangt het teken alleen bij citaten van anderen.
+- `voorbeelden/slider-schrijftips.json` is de goedgekeurde standaard (Joost, 15 december 2026). Nieuwe sliders volgen die vorm.
 
 ## Wat het script niet kan bewaken
 

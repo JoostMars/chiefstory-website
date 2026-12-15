@@ -46,6 +46,7 @@ Een citaat staat in DM Serif Display Italic (`citaat`). De tekst lijnt uit op de
 - **De reviewster.** Eén rode, gevulde ster met "Lees meer reviews!" onder het klantcitaat. Bewuste uitzondering op regel 4: de enige plek op de site waar rood een vlak mag zijn, naast de sticker.
 - **Handschrift.** Reenie Beanie alleen voor wat met de hand geschreven lijkt: tekst op polaroids, de rollen onder de logo's en de notitie bij de Spotify-polaroid. Nooit voor koppen, knoppen of lopende tekst.
 - **Polaroids.** Zwart-witfoto in een witte polaroidrand, scheef geplaatst. Dit is de vorm waarin foto's van Joost op de site staan.
+- **LinkedIn-sliders (sinds 15 december 2026).** In `templates/linkedin/` staan de koppen in Inter Tight 600 en staat het teken vóór het eerste woord van Joosts eigen tekst, in de maten van de lockup. Alleen daar; elders blijft Inter Tight het woordmerk en hangt de wig bij citaten van anderen.
 
 ## Logo
 
