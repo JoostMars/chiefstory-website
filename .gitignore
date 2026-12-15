@@ -28,3 +28,6 @@ pnpm-debug.log*
 
 # gegenereerd uit brand/tokens.json
 src/styles/tokens.css
+
+# gerenderd LinkedIn-beeld
+templates/linkedin/uit/

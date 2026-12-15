@@ -65,6 +65,10 @@ public/
 
 De bron van `public/joost-marsman-cv.pdf` staat in `cv/`: `cv.html` (opmaak, A4, max. twee pagina's), `cv-tekst.md` (Joosts tekst), fonts en de polaroidfoto. Na een wijziging: `python3 cv/maak-pdf.py` (Playwright/Chromium), dan pdf en bron samen committen. Vacaturespecifieke versie: `<body class="rol">` en het blok "Voor deze rol" invullen; dat vervangt de twee openingszinnen van het profiel, zodat het cv twee pagina's blijft. Daarnaast: `ervaring` toont het blok "Uitgelicht" (Ecclesia, SAOZ) en strakt het ritme aan, `kort` laat de bedtime-stories-zin weg. Een variant maken zonder het bestand te wijzigen: `python3 cv/maak-pdf.py cv/cv.html <doel.pdf> --variant "ervaring kort"` (zo is de Reveal-versie van december 2026 gemaakt). Vacaturespecifieke pdf's horen niet in deze publieke repo. Tekst niet wijzigen zonder Joost.
 
+## LinkedIn-beeld
+
+`templates/linkedin/`: carrousels en losse kaarten (1080 × 1350) uit een JSON-bestand, in de vorm van `brand/`. `node templates/linkedin/maak.cjs <post.json>` maakt PNG's en een pdf in `templates/linkedin/uit/` (niet in git). Slidetypen en regels: `templates/linkedin/README.md`. Hoort niet bij de site: Astro bouwt deze map niet mee.
+
 ## Vindbaarheid
 
 - `astro.config.mjs` heeft `site: 'https://www.chiefstory.nl'`; daarop draaien canonical, deelbeeld en schema.

@@ -1,0 +1,98 @@
+/* Opmaak van de LinkedIn-slides (1080 × 1350). Kleuren en letters komen als variabelen uit brand/tokens.json (zie maak.cjs).
+   Regels uit brand/README.md die hier vastliggen: rood alleen voor teken en label, één wigpaar per vlak,
+   DM Serif Display nooit vet, cursief alleen voor de stem van een ander. */
+@page { size: 1080px 1350px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-synthesis-weight: none; -webkit-font-smoothing: antialiased; }
+body { background: var(--papier); }
+
+.slide {
+  position: relative; z-index: 0; overflow: hidden;
+  width: 1080px; height: 1350px;
+  padding: 104px 88px 80px 120px;          /* links ruimte voor de hangende wig */
+  display: flex; flex-direction: column;
+  background: var(--papier); color: var(--inkt);
+  font-family: var(--sans); font-size: 40px; line-height: 1.45;
+  break-after: page;
+}
+.diagonaal { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.diagonaal polygon { fill: var(--vlak); }
+
+.inhoud { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.midden { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 40px; }
+
+footer {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-size: 24px; font-weight: 500; color: var(--inkt-2); line-height: 1;
+}
+footer .nr { font-variant-numeric: tabular-nums; margin-left: auto; }
+.lockup { height: 46px; width: auto; display: block; }
+.teken path { fill: var(--wigrood); }
+
+/* ----- tekst ----- */
+.label {
+  font-size: 24px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--label); line-height: 1.4; margin-bottom: 40px;
+}
+.label.grijs { color: var(--inkt-2); }
+h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; text-wrap: balance; }
+.display { font-size: 124px; line-height: 0.98; }
+.display.klein { font-size: 96px; line-height: 1.02; }
+.kop { font-size: 76px; line-height: 1.06; }
+.kop.klein { font-size: 60px; line-height: 1.08; }
+.stelling { font-size: 92px; line-height: 1.04; }
+h2 em { font-style: italic; }
+.lead { font-size: 44px; line-height: 1.4; color: var(--inkt-2); margin-top: 48px; max-width: 760px; }
+.tekst { color: var(--inkt-2); margin-top: 40px; max-width: 800px; text-wrap: pretty; }
+.tekst + .tekst { margin-top: 28px; }
+.tekst strong, .lead strong { color: var(--inkt); font-weight: 600; }
+.tekst.onder { margin: 0 0 40px; }
+
+/* ----- citaat met hangende wig ----- */
+.hangend { padding-left: 24px; }
+.citaat { position: relative; font-family: var(--serif); font-style: italic; font-size: 72px; line-height: 1.22; text-wrap: balance; }
+.citaat.klein { font-size: 58px; line-height: 1.25; }
+.citaat .hang { position: absolute; width: 1.1em; height: auto; left: -1.42em; top: 0.25em; }
+.naam { font-size: 30px; font-weight: 600; margin-top: 48px; line-height: 1.4; }
+.naam span { display: block; font-weight: 400; color: var(--inkt-2); }
+
+/* ----- ruis en signaal ----- */
+.ruis { list-style: none; color: var(--ruis); font-size: 34px; line-height: 1.4; }
+.ruis li + li { margin-top: 14px; }
+.type-ruis-signaal .label { margin-bottom: 24px; }
+.type-ruis-signaal hr { border: 0; border-top: 2px solid var(--haarlijn); margin: 52px 0; }
+
+/* ----- frame: hetzelfde feit, twee keer anders ----- */
+.frames { flex: 1; display: flex; flex-direction: column; gap: 24px; margin: 48px 0 40px; min-height: 0; }
+.frame { flex: 1; border-radius: 12px; padding: 44px 48px; display: flex; flex-direction: column; justify-content: space-between; }
+.frame.a { background: var(--wit); border: 2px solid var(--haarlijn); }
+.frame.b { background: var(--inkt); color: var(--papier); }
+.fr-label { font-size: 24px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--inkt-2); }
+.frame.b .fr-label { color: var(--papier); opacity: 0.7; }
+.fr-tekst { font-family: var(--serif); font-size: 84px; line-height: 1.02; letter-spacing: -0.02em; }
+
+/* ----- getal ----- */
+.getal { font-family: var(--serif); font-size: 300px; line-height: 0.9; letter-spacing: -0.03em; }
+.bron { font-size: 24px; color: var(--ruis); margin-top: 40px; }
+
+/* ----- stappen ----- */
+.stappen { list-style: none; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 44px; padding-bottom: 24px; }
+.stappen li { display: flex; gap: 36px; align-items: baseline; border-top: 2px solid var(--haarlijn); padding-top: 36px; }
+.stappen .nr { font-family: var(--serif); font-size: 64px; line-height: 1; min-width: 44px; }
+.st-kop { font-size: 40px; font-weight: 600; line-height: 1.25; }
+.st-tekst { font-size: 34px; color: var(--inkt-2); margin-top: 8px; line-height: 1.4; }
+
+/* ----- illustraties ----- */
+.beeldvak { padding: 24px 0 40px; }
+.beeld { width: 100%; height: auto; display: block; }
+.beeld-ruis .streepjes line { stroke: var(--ruis); stroke-width: 3; stroke-linecap: round; opacity: 0.75; }
+.beeld-ruis .signaal { stroke: var(--inkt); stroke-width: 9; stroke-linecap: butt; }
+.beeld-balk .rij { display: flex; gap: 12px; }
+.beeld-balk .blok { display: block; height: 240px; border: 2px solid var(--inkt); border-radius: 6px; }
+.beeld-balk .accent .blok { background: var(--inkt); }
+.beeld-balk .namen { margin-top: 20px; }
+.beeld-balk .bij { font-size: 28px; font-weight: 600; line-height: 1.25; }
+.beeld-balk dl { margin-top: 44px; font-size: 34px; line-height: 1.35; }
+.beeld-balk dl div { display: flex; gap: 32px; padding: 18px 0; border-top: 2px solid var(--haarlijn); }
+.beeld-balk dt { font-weight: 600; min-width: 250px; }
+.beeld-balk dd { color: var(--inkt-2); }
